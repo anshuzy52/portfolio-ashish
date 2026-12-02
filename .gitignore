@@ -1,0 +1,10 @@
+.agents/
+.claude/
+.playwright/
+.playwright-cli/
+.superpowers/
+docs/
+tests/
+AGENTS.md
+brief.md
+skills-lock.json
