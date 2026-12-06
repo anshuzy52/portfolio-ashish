@@ -969,6 +969,12 @@ dl {
   margin-top: auto;
 }
 
+.project-card__note {
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  margin-top: -2px;
+}
+
 .review-form {
   display: grid;
   gap: 14px;
