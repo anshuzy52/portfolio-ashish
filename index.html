@@ -9,6 +9,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("ashish-portfolio-theme");
+      if (["bright", "dark", "purple", "pink", "yellow"].indexOf(savedTheme) !== -1) {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    } catch (error) {}
+  </script>
   <link rel="stylesheet" href="assets/css/styles.css">
   <script src="assets/js/main.js" defer></script>
 </head>
@@ -20,10 +28,13 @@
       <a class="wordmark" href="#hero" aria-label="Ashish Sahu, back to top">ashish<span>sahu</span></a>
       <nav aria-label="Main navigation">
         <a href="#learning">Learning</a>
-        <a href="#experiments">Experiments</a>
-        <a href="#next">Next up</a>
+        <a href="#projects">Projects</a>
         <a href="#about">About</a>
         <a class="nav__cta" href="#contact">Say hi</a>
+        <button type="button" class="theme-switcher" data-theme-toggle aria-label="Switch color theme. Current theme: Bright" title="Switch color theme">
+          <span class="theme-switcher__dot" aria-hidden="true"></span>
+          <span class="theme-switcher__label" data-theme-label>Bright</span>
+        </button>
       </nav>
     </div>
   </header>
@@ -89,21 +100,71 @@
       </div>
     </section>
 
-    <section id="experiments" class="section section-shell reveal">
+    <section id="projects" class="section section-shell reveal">
       <div class="section__heading">
-        <p class="section__kicker">practice, not client work</p>
-        <h2>Hobby experiments 🧪</h2>
-        <p class="section__intro empty-note">Still learning and working on projects, will be updated soon 😋😉</p>
+        <p class="section__kicker">built, shipped, still learning</p>
+        <h2>Projects &amp; feedback 🛠️</h2>
+        <p class="section__intro">One project I’m proud of, and one way you can help me make it better. Take a look, then tell me what you really think.</p>
       </div>
-    </section>
 
-    <section id="next" class="section section--soft reveal">
-      <div class="section-shell">
-        <div class="section__heading">
-          <p class="section__kicker">still on the list</p>
-          <h2>Next up to build 🚀</h2>
-          <p class="section__intro empty-note">Still learning and working on projects, will be updated soon 😋😉</p>
-        </div>
+      <div class="projects-grid">
+        <article class="project-card" aria-labelledby="featured-project-title">
+          <span class="project-card__badge">Featured project</span>
+          <h3 id="featured-project-title">Portfolio, built in public</h3>
+          <p class="project-card__summary">My one-page home on the web: a hand-built portfolio collecting what I’m learning, how I work, and the small experiments I ship. No frameworks or page builders — just semantic HTML, CSS custom properties, and vanilla JavaScript.</p>
+          <ul class="chip-list" aria-label="Tech stack">
+            <li class="chip"><span class="chip__icon" aria-hidden="true">✦</span> HTML5</li>
+            <li class="chip"><span class="chip__icon" aria-hidden="true">✦</span> CSS3</li>
+            <li class="chip"><span class="chip__icon" aria-hidden="true">✦</span> JavaScript</li>
+            <li class="chip"><span class="chip__icon" aria-hidden="true">✦</span> Responsive UI</li>
+            <li class="chip"><span class="chip__icon" aria-hidden="true">✦</span> Accessibility</li>
+            <li class="chip"><span class="chip__icon" aria-hidden="true">✦</span> Theming</li>
+          </ul>
+          <dl class="project-card__details">
+            <div>
+              <dt>What it does</dt>
+              <dd>Shares my current learning path, one featured project, and a way for visitors to leave honest, structured feedback.</dd>
+            </div>
+            <div>
+              <dt>What I learned</dt>
+              <dd>Theming with CSS custom properties, accessible components, responsive grids, and progressive enhancement without a framework.</dd>
+            </div>
+          </dl>
+          <div class="project-card__actions">
+            <a class="button button--primary" href="https://ashish-portfolio-anshuzy.vercel.app" target="_blank" rel="noopener">Live site ↗</a>
+            <a class="button button--quiet" href="https://github.com/anshuzy52/portfolio-ashish" target="_blank" rel="noopener">View code ↗</a>
+          </div>
+        </article>
+
+        <article class="review-card" aria-labelledby="review-title">
+          <span class="review-card__badge">Feedback</span>
+          <h3 id="review-title">Review my work</h3>
+          <p class="review-card__intro">Give the portfolio a star rating and tell me what to fix next. Brutally honest notes are welcome — that’s how this gets better.</p>
+          <form class="review-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" data-review-form novalidate>
+            <fieldset class="rating-field">
+              <legend>Your rating</legend>
+              <div class="star-rating">
+                <input type="radio" id="rating-5" name="rating" value="5" required>
+                <label for="rating-5" aria-label="5 stars" title="5 stars">★</label>
+                <input type="radio" id="rating-4" name="rating" value="4">
+                <label for="rating-4" aria-label="4 stars" title="4 stars">★</label>
+                <input type="radio" id="rating-3" name="rating" value="3">
+                <label for="rating-3" aria-label="3 stars" title="3 stars">★</label>
+                <input type="radio" id="rating-2" name="rating" value="2">
+                <label for="rating-2" aria-label="2 stars" title="2 stars">★</label>
+                <input type="radio" id="rating-1" name="rating" value="1">
+                <label for="rating-1" aria-label="1 star" title="1 star">★</label>
+              </div>
+              <p class="rating-value" data-rating-value aria-live="polite">Tap a star to rate</p>
+            </fieldset>
+            <label class="field" for="review-name">Name <span>(optional)</span></label>
+            <input type="text" id="review-name" name="name" placeholder="Your name" autocomplete="name">
+            <label class="field" for="review-message">Feedback or suggestions</label>
+            <textarea id="review-message" name="message" rows="4" placeholder="What works? What would you change?" required></textarea>
+            <button type="submit" class="button button--primary review-form__submit">Send feedback</button>
+            <p class="review-form__status" data-review-status role="status" aria-live="polite"></p>
+          </form>
+        </article>
       </div>
     </section>
 
