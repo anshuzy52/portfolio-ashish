@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BGedit by Ashish Sahu — a lightweight, offline live wallpaper engine for Windows with 4K GPU-accelerated playback, auto-pause, and no tracking. Download the v0.1.0 setup.exe.">
+  <title>BGedit · Ashish Sahu</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%80%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("ashish-portfolio-theme");
+      if (["bright", "dark", "purple", "pink", "yellow"].indexOf(savedTheme) !== -1) {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    } catch (error) {}
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="wordmark" href="index.html" aria-label="Ashish Sahu, home">ashish<span>sahu</span></a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a class="nav__primary" href="projects.html" aria-current="page">Projects</a>
+        <a href="index.html#about">About</a>
+        <a class="nav__cta" href="index.html#contact">Say hi</a>
+        <button type="button" class="theme-switcher" data-theme-toggle aria-label="Switch color theme. Current theme: Bright" title="Switch color theme">
+          <span class="theme-switcher__dot" aria-hidden="true"></span>
+          <span class="theme-switcher__label" data-theme-label>Bright</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="project-hero section-shell">
+      <a class="back-link" href="projects.html"><span aria-hidden="true">←</span> All projects</a>
+      <div class="project-hero__meta">
+        <span class="project-card__badge">Desktop app · v0.1.0</span>
+      </div>
+      <h1 class="project-title">BGedit</h1>
+      <p class="project-lead">BGedit turns any local video into a live desktop wallpaper on Windows — without accounts, tracking, or a constant drain on your battery.</p>
+      <div class="project-hero__actions">
+        <a class="button button--primary" href="https://github.com/anshuzy52/bgedit/releases/latest/download/BGedit_0.1.0_x64-setup.exe" download="BGedit_0.1.0_x64-setup.exe">Download setup.exe</a>
+        <a class="button button--quiet" href="https://github.com/anshuzy52/bgedit/releases/latest" target="_blank" rel="noopener">Latest release</a>
+        <a class="button button--quiet" href="https://github.com/anshuzy52/bgedit" target="_blank" rel="noopener">View code</a>
+      </div>
+      <p class="project-download-note">Windows 10/11 · 64-bit · ~2.2 MB installer · no account needed</p>
+    </section>
+
+    <section class="section page-section section-shell project-detail-layout reveal">
+      <article class="project-detail">
+        <h2>About BGedit</h2>
+        <p>BGedit is a lightweight, offline, open-source live wallpaper engine for Windows built with Tauri and Rust. It plays your videos as the desktop background with smooth 4K GPU-accelerated playback and smart resource controls, so it behaves like a native utility rather than a resource hog.</p>
+        <p>It is designed to stay out of your way: set a video once and it pauses automatically when it should, saves power when you are unplugged, and never runs a login, telemetry, or background tracker.</p>
+
+        <h2>Key features</h2>
+        <ul class="feature-list">
+          <li>4K GPU-accelerated video playback</li>
+          <li>Auto-pause when full-screen apps are running</li>
+          <li>Battery and performance savings when unplugged</li>
+          <li>Native File Explorer right-click integration</li>
+          <li>Manual pause hotkeys</li>
+          <li>Zero logins or background tracking</li>
+        </ul>
+
+        <h2>Built with</h2>
+        <p>Tauri and Rust for the native app, with vanilla web tech for the interface. Everything runs offline — your videos never leave your machine.</p>
+
+        <h2>Good to know</h2>
+        <p>v0.1.0 is an early release. If something looks off or a feature is missing, email me and it goes straight onto my list.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built in public, powered by curiosity and an unreasonable number of browser tabs.</p>
+    <p>© Ashish Sahu · Learning in public.</p>
+  </footer>
+
+  <nav class="dock" data-dock aria-label="Quick contact links">
+    <a id="dock-email" href="mailto:aashishsahutwi@gmail.com" aria-label="Email Ashish Sahu" title="Email Ashish">
+      <span class="dock__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+          <rect x="3" y="5" width="18" height="14" rx="2.5"></rect>
+          <path d="m3.5 7 8.5 6 8.5-6"></path>
+        </svg>
+      </span><span class="dock__label">Email</span>
+    </a>
+    <a id="dock-instagram" href="https://instagram.com/httpaashuu" aria-label="Instagram, httpaashuu" title="Instagram — @httpaashuu">
+      <span class="dock__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+          <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+          <circle cx="12" cy="12" r="4"></circle>
+          <circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"></circle>
+        </svg>
+      </span><span class="dock__label">@httpaashuu</span>
+    </a>
+    <a id="dock-github" href="https://github.com/anshuzy52" aria-label="GitHub, anshuzy52" title="GitHub — anshuzy52">
+      <span class="dock__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
+          <path d="M12 .5C5.73.5.75 5.48.75 11.75c0 4.97 3.22 9.18 7.69 10.67.56.1.77-.24.77-.54 0-.27-.01-1.16-.02-2.1-3.13.68-3.79-1.51-3.79-1.51-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.72.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.11 1.15.9-.25 1.86-.37 2.82-.38.96 0 1.92.13 2.82.38 2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.64 5.27-5.15 5.55.4.35.76 1.03.76 2.08 0 1.5-.01 2.71-.01 3.08 0 .3.2.65.78.54a11.26 11.26 0 0 0 7.68-10.67C23.25 5.48 18.27.5 12 .5Z"></path>
+        </svg>
+      </span><span class="dock__label">GitHub</span>
+    </a>
+  </nav>
+</body>
+</html>

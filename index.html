@@ -28,7 +28,7 @@
       <a class="wordmark" href="#hero" aria-label="Ashish Sahu, back to top">ashish<span>sahu</span></a>
       <nav aria-label="Main navigation">
         <a href="#learning">Learning</a>
-        <a href="#projects">Projects</a>
+        <a class="nav__primary" href="projects.html">Projects</a>
         <a href="#about">About</a>
         <a class="nav__cta" href="#contact">Say hi</a>
         <button type="button" class="theme-switcher" data-theme-toggle aria-label="Switch color theme. Current theme: Bright" title="Switch color theme">
@@ -103,68 +103,34 @@
     <section id="projects" class="section section-shell reveal">
       <div class="section__heading">
         <p class="section__kicker">built, shipped, still learning</p>
-        <h2>Projects &amp; feedback</h2>
-        <p class="section__intro">A real desktop app I built and shipped, plus a place to leave honest feedback. Try it, then tell me what to improve.</p>
+        <h2>Projects</h2>
+        <p class="section__intro">Real things I’ve put out into the world — a Windows desktop app and this site. Each project now lives on its own page with the full story and a direct download or live link.</p>
       </div>
 
-      <div class="projects-grid">
-        <article class="project-card" aria-labelledby="featured-project-title">
-          <span class="project-card__badge">Featured project</span>
+      <div class="projects-teaser">
+        <article class="featured-teaser" aria-labelledby="featured-project-title">
+          <div class="featured-teaser__top">
+            <span class="project-card__badge">Featured · Desktop app</span>
+          </div>
           <h3 id="featured-project-title">BGedit</h3>
-          <p class="project-card__summary">BGedit is a lightweight, offline, open-source live wallpaper engine for Windows built with Tauri and Rust. It plays your videos as your desktop background with smooth 4K GPU-accelerated playback, and it is designed to stay out of your way with smart resource controls.</p>
-          <ul class="chip-list" aria-label="Highlights">
-            <li class="chip"><span class="chip__icon" aria-hidden="true">&#10003;</span> 4K GPU-accelerated video playback</li>
-            <li class="chip"><span class="chip__icon" aria-hidden="true">&#10003;</span> Auto-pause on full-screen apps</li>
-            <li class="chip"><span class="chip__icon" aria-hidden="true">&#10003;</span> Battery and performance savings</li>
-            <li class="chip"><span class="chip__icon" aria-hidden="true">&#10003;</span> Native File Explorer right-click integration</li>
-            <li class="chip"><span class="chip__icon" aria-hidden="true">&#10003;</span> Manual pause hotkeys</li>
-            <li class="chip"><span class="chip__icon" aria-hidden="true">&#10003;</span> Zero logins or background tracking</li>
+          <p class="featured-teaser__summary">A lightweight, offline live wallpaper engine for Windows. It plays your videos as the desktop background with 4K GPU-accelerated playback, auto-pauses in full-screen apps, and stays out of your way.</p>
+          <ul class="chip-list" aria-label="BGedit highlights">
+            <li class="chip"><span class="chip__icon" aria-hidden="true">&#10003;</span> 4K GPU playback</li>
+            <li class="chip"><span class="chip__icon" aria-hidden="true">&#10003;</span> Auto-pause</li>
+            <li class="chip"><span class="chip__icon" aria-hidden="true">&#10003;</span> Offline &amp; private</li>
           </ul>
-          <dl class="project-card__details">
-            <div>
-              <dt>What it does</dt>
-              <dd>Sets any local video as a live desktop wallpaper on Windows, with native integration and automatic behavior so it pauses during full-screen apps and saves power when needed.</dd>
-            </div>
-            <div>
-              <dt>Built with</dt>
-              <dd>Tauri, Rust, and vanilla web tech for a lightweight, native-feeling desktop app.</dd>
-            </div>
-          </dl>
           <div class="project-card__actions">
-            <a class="button button--primary" href="https://github.com/anshuzy52/bgedit/releases/latest" target="_blank" rel="noopener">Download setup.exe</a>
-            <a class="button button--quiet" href="https://github.com/anshuzy52/bgedit" target="_blank" rel="noopener">View code</a>
+            <a class="button button--primary" href="https://github.com/anshuzy52/bgedit/releases/latest/download/BGedit_0.1.0_x64-setup.exe" download="BGedit_0.1.0_x64-setup.exe">Download setup.exe</a>
+            <a class="button button--quiet" href="project-bgedit.html">View project details</a>
           </div>
         </article>
 
-        <article class="review-card" aria-labelledby="review-title">
-          <span class="review-card__badge">Feedback</span>
-          <h3 id="review-title">Review my work</h3>
-          <p class="review-card__intro">Give BGedit a star rating and tell me what to fix next. Brutally honest notes are welcome — that’s how this gets better.</p>
-          <form class="review-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" data-review-form novalidate>
-            <fieldset class="rating-field">
-              <legend>Your rating</legend>
-              <div class="star-rating">
-                <input type="radio" id="rating-5" name="rating" value="5" required>
-                <label for="rating-5" aria-label="5 stars" title="5 stars">★</label>
-                <input type="radio" id="rating-4" name="rating" value="4">
-                <label for="rating-4" aria-label="4 stars" title="4 stars">★</label>
-                <input type="radio" id="rating-3" name="rating" value="3">
-                <label for="rating-3" aria-label="3 stars" title="3 stars">★</label>
-                <input type="radio" id="rating-2" name="rating" value="2">
-                <label for="rating-2" aria-label="2 stars" title="2 stars">★</label>
-                <input type="radio" id="rating-1" name="rating" value="1">
-                <label for="rating-1" aria-label="1 star" title="1 star">★</label>
-              </div>
-              <p class="rating-value" data-rating-value aria-live="polite">Tap a star to rate</p>
-            </fieldset>
-            <label class="field" for="review-name">Name <span>(optional)</span></label>
-            <input type="text" id="review-name" name="name" placeholder="Your name" autocomplete="name">
-            <label class="field" for="review-message">Feedback or suggestions</label>
-            <textarea id="review-message" name="message" rows="4" placeholder="What works? What would you change?" required></textarea>
-            <button type="submit" class="button button--primary review-form__submit">Send feedback</button>
-            <p class="review-form__status" data-review-status role="status" aria-live="polite"></p>
-          </form>
-        </article>
+        <aside class="projects-teaser__aside" aria-label="All projects">
+          <p class="section__kicker">the full list</p>
+          <p class="projects-teaser__lead">Every project gets a compact card. Open one for the full story, the download or live link.</p>
+          <a class="button button--quiet projects-teaser__all" href="projects.html">View all projects <span aria-hidden="true">→</span></a>
+          <a class="projects-teaser__latest" href="https://github.com/anshuzy52/bgedit/releases/latest" target="_blank" rel="noopener">Latest BGedit release <span aria-hidden="true">↗</span></a>
+        </aside>
       </div>
     </section>
 
