@@ -1,0 +1,278 @@
+/* ============================================================
+   Duk — living pixel companion
+   Self-contained and namespaced. Nothing outside .duk* is styled.
+   ============================================================ */
+
+.duk {
+  --duk-size: 64px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 45;
+  display: block;
+  width: var(--duk-size);
+  height: var(--duk-size);
+  pointer-events: none;
+  transform: translate3d(16px, 70vh, 0);
+  will-change: transform;
+  transition: opacity 220ms ease;
+}
+
+.duk.is-paused {
+  opacity: 0.4;
+}
+
+.duk.is-gone {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.duk__body {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.duk__body:focus {
+  outline: none;
+}
+
+.duk__body:focus-visible {
+  outline: 2px solid var(--focus, #0B5FFF);
+  outline-offset: 4px;
+  border-radius: 14px;
+}
+
+.duk__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 5px 6px rgba(27, 27, 24, 0.16));
+  transform-origin: 50% 100%;
+  transition: transform 180ms ease;
+  -webkit-user-drag: none;
+}
+
+.duk.is-dragging .duk__body {
+  cursor: grabbing;
+}
+
+.duk.is-dragging .duk__canvas {
+  transform: rotate(7deg) translateY(-2px);
+}
+
+.duk.is-reacting .duk__canvas {
+  animation: duk-hop 460ms cubic-bezier(0.3, 0.9, 0.4, 1.3) 1;
+}
+
+.duk.is-quaking .duk__canvas {
+  animation: duk-wiggle 460ms ease-in-out 1;
+}
+
+.duk.is-arriving .duk__canvas {
+  animation: duk-pop 520ms cubic-bezier(0.2, 1.5, 0.4, 1) 1;
+}
+
+/* Thought bubble */
+.duk__bubble {
+  position: absolute;
+  top: auto;
+  bottom: calc(100% + 9px);
+  left: 0;
+  z-index: 2;
+  width: max-content;
+  max-width: 168px;
+  padding: 6px 10px;
+  border: 1px solid var(--border, #E7E2D6);
+  border-radius: 12px;
+  background: var(--surface, #FFFFFF);
+  color: var(--ink, #1B1B18);
+  box-shadow: 0 8px 20px rgba(27, 27, 24, 0.12);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.72rem;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(5px) scale(0.94);
+  transform-origin: 50% 100%;
+  transition: opacity 180ms ease, transform 180ms cubic-bezier(0.2, 1.2, 0.4, 1);
+  pointer-events: none;
+}
+
+.duk__bubble::after {
+  content: "";
+  position: absolute;
+  left: var(--duk-tail, 24px);
+  bottom: -5px;
+  width: 8px;
+  height: 8px;
+  border-right: 1px solid var(--border, #E7E2D6);
+  border-bottom: 1px solid var(--border, #E7E2D6);
+  background: var(--surface, #FFFFFF);
+  transform: rotate(45deg);
+}
+
+.duk__bubble.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.duk--bubble-below .duk__bubble {
+  top: calc(100% + 9px);
+  bottom: auto;
+  transform-origin: 50% 0;
+}
+
+.duk--bubble-below .duk__bubble::after {
+  top: -5px;
+  bottom: auto;
+  border: 0;
+  border-top: 1px solid var(--border, #E7E2D6);
+  border-left: 1px solid var(--border, #E7E2D6);
+}
+
+/* Sleep cues */
+.duk__zzz {
+  position: absolute;
+  top: -2px;
+  right: 2px;
+  z-index: 3;
+  display: none;
+  width: 28px;
+  height: 26px;
+  color: var(--ink-soft, #56534C);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.68rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.duk.is-sleeping .duk__zzz {
+  display: block;
+}
+
+.duk__zzz span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  opacity: 0;
+  animation: duk-zzz 2.7s ease-in-out infinite;
+}
+
+.duk__zzz span:nth-child(2) {
+  left: 9px;
+  font-size: 0.82rem;
+  animation-delay: 0.9s;
+}
+
+.duk__zzz span:nth-child(3) {
+  left: 18px;
+  font-size: 0.95rem;
+  animation-delay: 1.8s;
+}
+
+/* Vanishing puff */
+.duk__puff {
+  position: absolute;
+  inset: 0;
+  display: block;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.duk__puff span {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--surface-soft, #F4F1E7);
+  box-shadow: 0 1px 3px rgba(27, 27, 24, 0.16);
+  opacity: 0;
+}
+
+.duk.is-vanishing .duk__canvas {
+  animation: duk-puff 560ms ease-in forwards;
+}
+
+.duk.is-vanishing .duk__puff span {
+  animation: duk-puff-dot 620ms ease-out forwards;
+}
+
+.duk__puff span:nth-child(1) { left: 4px;  top: 30px; animation-delay: 30ms; }
+.duk__puff span:nth-child(2) { left: 16px; top: 16px; animation-delay: 90ms; }
+.duk__puff span:nth-child(3) { left: 30px; top: 8px;  animation-delay: 40ms; }
+.duk__puff span:nth-child(4) { left: 40px; top: 24px; animation-delay: 110ms; }
+.duk__puff span:nth-child(5) { left: 50px; top: 12px; animation-delay: 70ms; }
+.duk__puff span:nth-child(6) { left: 24px; top: 44px; animation-delay: 130ms; }
+
+@keyframes duk-hop {
+  0%   { transform: translateY(0); }
+  35%  { transform: translateY(-9px) rotate(-3deg); }
+  65%  { transform: translateY(-4px) rotate(2deg); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes duk-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-6deg); }
+  45% { transform: rotate(5deg); }
+  70% { transform: rotate(-3deg); }
+}
+
+@keyframes duk-pop {
+  0%   { transform: scale(0.3) translateY(10px); opacity: 0; }
+  55%  { transform: scale(1.08) translateY(-2px); opacity: 1; }
+  100% { transform: scale(1) translateY(0); }
+}
+
+@keyframes duk-puff {
+  0%   { transform: scale(1); opacity: 1; }
+  60%  { transform: scale(1.12); opacity: 0.75; }
+  100% { transform: scale(0.25); opacity: 0; }
+}
+
+@keyframes duk-puff-dot {
+  0%   { opacity: 0; transform: translateY(4px) scale(0.6); }
+  30%  { opacity: 0.9; }
+  100% { opacity: 0; transform: translateY(-16px) scale(1.1); }
+}
+
+@keyframes duk-zzz {
+  0%   { opacity: 0; transform: translateY(5px) translateX(0); }
+  8%   { opacity: 0.95; }
+  72%  { opacity: 0.8; }
+  100% { opacity: 0; transform: translateY(-12px) translateX(5px); }
+}
+
+@media (max-width: 480px) {
+  .duk__bubble {
+    max-width: 148px;
+    font-size: 0.68rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .duk,
+  .duk *,
+  .duk *::before,
+  .duk *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -2015,56 +2015,6 @@ dl {
   }
 }
 
-/* ---------- Duck sprites ---------- */
-.duck-sprite {
-  display: block;
-  width: auto;
-  image-rendering: pixelated;
-  -webkit-user-drag: none;
-  user-select: none;
-  pointer-events: none;
-}
-
-.duck-peek-slot {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 36px;
-  height: 64px;
-  overflow: hidden;
-  border-bottom-right-radius: 28px;
-  pointer-events: none;
-}
-
-.duck-peek {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  height: 64px;
-  opacity: 0.94;
-  filter: drop-shadow(0 3px 5px rgba(27, 27, 24, 0.14));
-}
-
-.note__list {
-  padding-right: 30px;
-}
-
-.workbench-note {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 4px;
-  padding-top: 16px;
-  border-top: 1px dashed var(--border);
-  color: var(--ink-soft);
-  font-size: 0.86rem;
-}
-
-.workbench-note .duck-sprite {
-  height: 52px;
-  flex: none;
-}
-
 /* ---------- Rating prompt on the home page ---------- */
 .rating-teaser {
   display: inline-flex;
@@ -2118,28 +2068,6 @@ dl {
   gap: 16px;
 }
 
-.wip-card__duck-wrap {
-  display: grid;
-  place-items: center;
-  width: 78px;
-  height: 78px;
-  flex: none;
-  border: 1px solid var(--border);
-  border-radius: 22px;
-  background: var(--surface);
-}
-
-.wip-card__duck-wrap .duck-sprite {
-  height: 56px;
-  filter: drop-shadow(0 4px 7px rgba(27, 27, 24, 0.12));
-  transform-origin: 50% 90%;
-  transition: transform 220ms ease;
-}
-
-.wip-card:hover .duck-sprite {
-  transform: rotate(-4deg) translateY(-2px);
-}
-
 .wip-card__title {
   margin-top: 4px;
   font-size: 1.35rem;
@@ -2170,16 +2098,6 @@ dl {
 .feedback-panel {
   position: relative;
   overflow: hidden;
-}
-
-.feedback-panel__head {
-  padding-right: 44px;
-}
-
-.feedback-panel .duck-peek-slot {
-  top: 0;
-  bottom: auto;
-  border-radius: 0 26px 0 28px;
 }
 
 .rating-field {
@@ -2291,32 +2209,9 @@ dl {
 }
 
 @media (max-width: 640px) {
-  .duck-peek {
-    height: 54px;
-  }
-
-  .duck-peek-slot {
-    width: 30px;
-    height: 54px;
-  }
-
-  .note__list {
-    padding-right: 26px;
-  }
-
   .wip-card {
     padding: 22px;
     border-radius: 22px;
-  }
-
-  .wip-card__duck-wrap {
-    width: 68px;
-    height: 68px;
-    border-radius: 18px;
-  }
-
-  .wip-card__duck-wrap .duck-sprite {
-    height: 50px;
   }
 
   .rating__option {

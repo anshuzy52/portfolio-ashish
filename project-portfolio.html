@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Portfolio by Ashish Sahu — a bright, honest site built in public with plain HTML, CSS, and JavaScript. Five color themes, duck sprites, accessible forms, and no tracking.">
+  <meta name="description" content="Portfolio by Ashish Sahu — a bright, honest site built in public with plain HTML, CSS, and JavaScript. Five color themes, a pixel duck companion, accessible forms, and no tracking.">
   <meta name="theme-color" content="#FFFDF6">
   <title>Portfolio · Ashish Sahu</title>
-  <link rel="icon" href="assets/img/duck-cone.png" type="image/png">
+  <link rel="icon" href="assets/img/duk-icon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -19,8 +19,10 @@
     } catch (error) {}
   </script>
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/duk-companion.css">
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/ratings.js" defer></script>
+  <script src="assets/js/duk-companion.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -69,7 +71,7 @@
           <li>Responsive layout that holds up down to small phones</li>
           <li>Accessible feedback forms with star ratings, real labels, and live status messages</li>
           <li>Respects reduced-motion preferences</li>
-          <li>Two duck sprites used as small pixel-art accents</li>
+          <li>A living pixel duck companion with a mind of its own</li>
           <li>Static, lightweight, and tracking-free</li>
           <li>Floating contact dock for email, Instagram, and GitHub</li>
         </ul>
@@ -82,9 +84,6 @@
       </article>
 
       <aside class="feedback-panel" id="rate-portfolio" aria-labelledby="feedback-title-portfolio">
-        <span class="duck-peek-slot" aria-hidden="true">
-          <img class="duck-sprite duck-peek" src="assets/img/duck-peek.png" alt="" width="25" height="64" decoding="async">
-        </span>
         <div class="feedback-panel__head">
           <span class="feedback-panel__badge">Feedback</span>
           <h2 id="feedback-title-portfolio">Rate the site or report a bug</h2>
@@ -153,7 +152,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Built in public with curiosity, coffee, and two small ducks.</p>
+    <p>Built in public with curiosity, coffee, and one small duck.</p>
     <p>© Ashish Sahu · Learning in public.</p>
   </footer>
 
