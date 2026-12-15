@@ -222,3 +222,19 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-feedback-form]"), 
     window.location.href = href;
   });
 });
+
+(function initVercelAnalytics() {
+  var host = window.location.hostname;
+  if (window.location.protocol === "file:" || host === "127.0.0.1" || host === "localhost") {
+    return;
+  }
+  if (!window.va) {
+    window.va = function () {
+      (window.vaq = window.vaq || []).push(arguments);
+    };
+  }
+  var script = document.createElement("script");
+  script.defer = true;
+  script.src = "/_vercel/insights/script.js";
+  (document.head || document.body).appendChild(script);
+})();
