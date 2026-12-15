@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Projects by Ashish Sahu — a Windows live wallpaper app and the portfolio you are browsing. Downloads, live links, and honest build notes.">
+  <meta name="description" content="Projects by Ashish Sahu — a Windows live wallpaper app and the portfolio you are browsing. Downloads, live links, star ratings, and honest build notes.">
+  <meta name="theme-color" content="#FFFDF6">
   <title>Projects · Ashish Sahu</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%80%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="assets/img/duck-cone.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -19,22 +20,8 @@
   </script>
   <link rel="stylesheet" href="assets/css/styles.css">
   <script src="assets/js/main.js" defer></script>
-  <script src="assets/js/gub.js" defer></script>
 </head>
 <body>
-  <div class="mythic-scene" aria-hidden="true">
-    <span class="mythic-scene__veil"></span>
-    <span class="mythic-scene__dragon"></span>
-    <span class="mythic-scene__dragon mythic-scene__dragon--rear"></span>
-    <span class="mythic-scene__pearl"></span>
-    <i class="mythic-scene__ember"></i>
-    <i class="mythic-scene__ember"></i>
-    <i class="mythic-scene__ember"></i>
-    <i class="mythic-scene__ember"></i>
-    <i class="mythic-scene__ember"></i>
-    <i class="mythic-scene__ember"></i>
-  </div>
-
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -58,10 +45,15 @@
       <a class="back-link" href="index.html#projects"><span aria-hidden="true">←</span> Back to home</a>
       <p class="section__kicker">built, shipped, still learning</p>
       <h1 class="page-title">Projects</h1>
-      <p class="page-intro">Two real builds, no filler. Each card is a quick summary — open a project for the full story and a direct download or live link.</p>
+      <p class="page-intro">Two real builds and two ideas on the workbench. Each shipped project has its own page with the full story, a direct download or live link, a star rating, and a place to report a bug.</p>
     </section>
 
-    <section class="section page-section section-shell reveal" aria-label="Project list">
+    <section class="section page-section section-shell reveal" aria-labelledby="shipped-title">
+      <div class="section__heading">
+        <p class="section__kicker">out in the world</p>
+        <h2 id="shipped-title">Shipped</h2>
+      </div>
+
       <div class="project-summary-grid">
         <a class="project-summary-card" href="project-bgedit.html" aria-label="View BGedit project details">
           <div class="project-summary-card__top">
@@ -75,7 +67,7 @@
             <li>Rust</li>
             <li>Windows</li>
           </ul>
-          <span class="project-summary-card__cta">View project details <span aria-hidden="true">→</span></span>
+          <span class="project-summary-card__cta">Star rating, feedback &amp; download <span aria-hidden="true">→</span></span>
         </a>
 
         <a class="project-summary-card" href="project-portfolio.html" aria-label="View Portfolio website project details">
@@ -84,7 +76,7 @@
             <span class="project-summary-card__status">Live · 5 themes</span>
           </div>
           <h2 class="project-summary-card__title">Portfolio</h2>
-          <p class="project-summary-card__summary">A bright, honest portfolio built in public while I learn front-end fundamentals. Five color themes, a dragon backdrop, a tiny draggable Gub, accessible forms, a floating contact dock, and no tracking.</p>
+          <p class="project-summary-card__summary">A bright, honest portfolio built in public while I learn front-end fundamentals. Five color themes, two duck sprites, accessible feedback forms, a floating contact dock, and no tracking.</p>
           <ul class="project-summary-card__tags" aria-label="Tech stack">
             <li>HTML</li>
             <li>CSS</li>
@@ -94,10 +86,56 @@
         </a>
       </div>
     </section>
+
+    <section class="section section--soft reveal" aria-labelledby="workbench-title">
+      <div class="section-shell">
+        <div class="section__heading">
+          <p class="section__kicker">coming soon</p>
+          <h2 id="workbench-title">On the workbench</h2>
+          <p class="section__intro">Not shipped yet, so no fake screenshots and no dead links. These are the next small builds I want to finish while I keep learning. The cream duck in the cone is keeping watch.</p>
+        </div>
+
+        <div class="wip-grid">
+          <article class="wip-card">
+            <div class="wip-card__top">
+              <span class="project-card__badge">Coming soon</span>
+              <span class="wip-card__duck-wrap">
+                <img class="duck-sprite" src="assets/img/duck-cone.png" alt="" aria-hidden="true" width="43" height="64" decoding="async">
+              </span>
+            </div>
+            <h3 class="wip-card__title">Study planner</h3>
+            <p class="wip-card__summary">A calm little planner for BCA subjects, assignments, and revision sessions. Built around a weekly view instead of another endless task list.</p>
+            <ul class="project-summary-card__tags" aria-label="Planned tech stack">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+            </ul>
+            <p class="wip-card__meta"><span>In progress</span><span>No preview yet</span></p>
+          </article>
+
+          <article class="wip-card">
+            <div class="wip-card__top">
+              <span class="project-card__badge">Coming soon</span>
+              <span class="wip-card__duck-wrap">
+                <img class="duck-sprite" src="assets/img/duck-cone.png" alt="" aria-hidden="true" width="43" height="64" decoding="async">
+              </span>
+            </div>
+            <h3 class="wip-card__title">College timetable</h3>
+            <p class="wip-card__summary">A small offline utility that turns a messy timetable into a readable day view. The goal is simple: open it, see the next class, close it.</p>
+            <ul class="project-summary-card__tags" aria-label="Planned tech stack">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>Local data</li>
+            </ul>
+            <p class="wip-card__meta"><span>Designing</span><span>No preview yet</span></p>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <p>Built in public, powered by curiosity and an unreasonable number of browser tabs.</p>
+    <p>Built in public with curiosity, coffee, and two small ducks.</p>
     <p>© Ashish Sahu · Learning in public.</p>
   </footer>
 

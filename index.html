@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Ashish Sahu is a BCA student learning web development in public and building honest things for the web.">
+  <meta name="theme-color" content="#FFFDF6">
   <title>Ashish Sahu - Learning in public</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%80%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="assets/img/duck-cone.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -19,22 +20,8 @@
   </script>
   <link rel="stylesheet" href="assets/css/styles.css">
   <script src="assets/js/main.js" defer></script>
-  <script src="assets/js/gub.js" defer></script>
 </head>
 <body>
-  <div class="mythic-scene" aria-hidden="true">
-    <span class="mythic-scene__veil"></span>
-    <span class="mythic-scene__dragon"></span>
-    <span class="mythic-scene__dragon mythic-scene__dragon--rear"></span>
-    <span class="mythic-scene__pearl"></span>
-    <i class="mythic-scene__ember"></i>
-    <i class="mythic-scene__ember"></i>
-    <i class="mythic-scene__ember"></i>
-    <i class="mythic-scene__ember"></i>
-    <i class="mythic-scene__ember"></i>
-    <i class="mythic-scene__ember"></i>
-  </div>
-
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -79,16 +66,19 @@
         <p class="note__headline">Building in public. Aura farming responsibly.</p>
         <ul class="note__list">
           <li><span aria-hidden="true">🌱</span> HTML, CSS, and JavaScript — the holy trinity of “why is it doing that?”</li>
-          <li><span aria-hidden="true">🧪</span> Small interfaces, honest mistakes, kya hi farak padta hai yaar .</li>
+          <li><span aria-hidden="true">🧪</span> Small interfaces, honest mistakes, kya hi farak padta hai yaar.</li>
           <li><span aria-hidden="true">☕</span> Updated whenever the CSS finally cooperates.</li>
         </ul>
+        <span class="duck-peek-slot" aria-hidden="true">
+          <img class="duck-sprite duck-peek" src="assets/img/duck-peek.png" alt="" width="25" height="64" decoding="async">
+        </span>
       </aside>
     </section>
 
     <section id="learning" class="section section-shell reveal">
       <div class="section__heading">
         <p class="section__kicker">where I am</p>
-        <h2>Currently learning 🌱</h2>
+        <h2>Currently learning</h2>
         <p class="section__intro">The honest version: these are the things I’m learning, not the things I’ve mastered. No padded skill bars, no imaginary expertise — just the fundamentals I keep coming back to while I build.</p>
       </div>
 
@@ -118,7 +108,7 @@
       <div class="section__heading">
         <p class="section__kicker">built, shipped, still learning</p>
         <h2>Projects</h2>
-        <p class="section__intro">Real things I’ve put out into the world — a Windows desktop app and this site. Each project now lives on its own page with the full story and a direct download or live link.</p>
+        <p class="section__intro">Real things I’ve put out into the world — a Windows desktop app and this site. Each project lives on its own page with the full story, a direct download or live link, and a place to leave feedback.</p>
       </div>
 
       <div class="projects-teaser">
@@ -133,6 +123,10 @@
             <li class="chip"><span class="chip__icon" aria-hidden="true">&#10003;</span> Auto-pause</li>
             <li class="chip"><span class="chip__icon" aria-hidden="true">&#10003;</span> Offline &amp; private</li>
           </ul>
+          <a class="rating-teaser" href="project-bgedit.html#rate-bgedit">
+            <span class="rating-teaser__stars" aria-hidden="true">★★★★★</span>
+            <span>Rate this build</span>
+          </a>
           <div class="project-card__actions">
             <a class="button button--primary" href="https://github.com/anshuzy52/bgedit/releases/latest/download/BGedit_0.1.0_x64-setup.exe" download="BGedit_0.1.0_x64-setup.exe">Download setup.exe</a>
             <a class="button button--quiet" href="project-bgedit.html">View project details</a>
@@ -141,9 +135,13 @@
 
         <aside class="projects-teaser__aside" aria-label="All projects">
           <p class="section__kicker">the full list</p>
-          <p class="projects-teaser__lead">Every project gets a compact card. Open one for the full story, the download or live link.</p>
+          <p class="projects-teaser__lead">Every project gets a compact card. Open one for the full story, the download or live link, and the feedback form.</p>
           <a class="button button--quiet projects-teaser__all" href="projects.html">View all projects <span aria-hidden="true">→</span></a>
           <a class="projects-teaser__latest" href="https://github.com/anshuzy52/bgedit/releases/latest" target="_blank" rel="noopener">Latest BGedit release <span aria-hidden="true">↗</span></a>
+          <div class="workbench-note">
+            <img class="duck-sprite" src="assets/img/duck-cone.png" alt="" aria-hidden="true" width="43" height="64" decoding="async">
+            <p>Two more small builds are on the workbench.</p>
+          </div>
         </aside>
       </div>
     </section>
@@ -215,7 +213,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Built in public, powered by curiosity and an unreasonable number of browser tabs.</p>
+    <p>Built in public with curiosity, coffee, and two small ducks.</p>
     <p>© Ashish Sahu · Learning in public.</p>
   </footer>
 

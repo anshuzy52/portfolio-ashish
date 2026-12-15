@@ -199,16 +199,21 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-feedback-form]"), 
     var kind = data.get("kind") === "bug" ? "Bug report" : "Review";
     var name = String(data.get("name") || "").trim();
     var context = String(data.get("context") || "").trim();
+    var rating = String(data.get("rating") || "").trim();
+    var ratingLine = /^[1-5]$/.test(rating) ? "Rating: " + rating + " out of 5" : "";
     var body = [
       kind + " for " + project,
       "",
       message.value.trim(),
       "",
+      ratingLine,
       name ? "From: " + name : "",
       context ? "Context: " + context : "",
       "Page: " + window.location.href
     ].filter(Boolean).join("\n");
-    var subject = (kind === "Bug report" ? "[Bug] " : "Review: ") + project;
+    var subject = kind === "Bug report"
+      ? "[Bug] " + project
+      : (ratingLine ? "Review (" + rating + "/5): " : "Review: ") + project;
     var href = "mailto:aashishsahutwi@gmail.com" +
       "?subject=" + encodeURIComponent(subject) +
       "&body=" + encodeURIComponent(body);
