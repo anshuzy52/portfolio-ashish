@@ -1,0 +1,98 @@
+{
+  "updatedAt": "2026-12-15T13:07:31Z",
+  "source": "Google News RSS, Hacker News, Wikipedia On This Day + curated fallback",
+  "items": [
+    {
+      "category": "news",
+      "text": "Tech news: Apple Releases iOS 27.3 with Smarter Siri AI, Redesigned Health App and More"
+    },
+    {
+      "category": "news",
+      "text": "Tech news: Apple delays controversial always-on AI features for its newest watches"
+    },
+    {
+      "category": "news",
+      "text": "Tech news: OpenAI launches Skydive as 'fastest way for AI to operate a computer'"
+    },
+    {
+      "category": "news",
+      "text": "Tech news: Apple Releases tvOS 27.3 With New Features for Apple TV 4K"
+    },
+    {
+      "category": "science",
+      "text": "Science news: Geminid meteor shower"
+    },
+    {
+      "category": "science",
+      "text": "Science news: India’s prototype ‘mini’ neutrino observatory tracks elusive muons near the…"
+    },
+    {
+      "category": "science",
+      "text": "Science news: Stepping stone to amino acids discovered on Titan"
+    },
+    {
+      "category": "dev",
+      "text": "Dev buzz: Principles of Loop Engineering"
+    },
+    {
+      "category": "dev",
+      "text": "Dev buzz: GPT-6.3 Astra is a beast at video creation and 3D modeling"
+    },
+    {
+      "category": "dev",
+      "text": "Dev buzz: DeepSeek-v4.1-Flash-1214"
+    },
+    {
+      "category": "history",
+      "text": "On this day (1970): The Soviet spacecraft Venera 7 touched down on the surface of Venus…"
+    },
+    {
+      "category": "history",
+      "text": "On this day (1945): The US-led occupying forces ordered the government of Japan to cease state…"
+    },
+    {
+      "category": "history",
+      "text": "On this day (1939): The American historical epic film Gone With the Wind, adapted from…"
+    },
+    {
+      "category": "fact",
+      "text": "Fact: Octopuses have three hearts. Still less dramatic than CSS centering."
+    },
+    {
+      "category": "fact",
+      "text": "Fact: Honey never spoils. Unlike your unread browser tabs."
+    },
+    {
+      "category": "fact",
+      "text": "Fact: The first computer bug was an actual moth taped into a 1947 logbook."
+    },
+    {
+      "category": "fact",
+      "text": "Fact: Bananas are berries, strawberries aren't. Nature also skips documentation."
+    },
+    {
+      "category": "web",
+      "text": "Web fact: CSS Grid turned 2D layouts from guesswork into actual geometry."
+    },
+    {
+      "category": "web",
+      "text": "Web fact: HTTP 418 literally means 'I'm a teapot'. Peak engineering."
+    },
+    {
+      "category": "fact",
+      "text": "Duck fact: Ducks sleep with one eye open so half their brain stays on guard."
+    },
+    {
+      "category": "fact",
+      "text": "Fact: Git was built in about two weeks. Respect the crunch, not the sleep schedule."
+    },
+    {
+      "category": "fact",
+      "text": "Science fact: A day on Venus is longer than a year on Venus. Mood."
+    },
+    {
+      "category": "web",
+      "text": "Dev tip: If clearing cache fixed it, it wasn't magic — it was stale state."
+    }
+  ]
+}

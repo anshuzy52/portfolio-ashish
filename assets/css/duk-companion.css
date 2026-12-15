@@ -1,10 +1,10 @@
 /* ============================================================
-   Duk — living pixel companion
+   Duk — chibi indie-game duck companion
    Self-contained and namespaced. Nothing outside .duk* is styled.
    ============================================================ */
 
 .duk {
-  --duk-size: 64px;
+  --duk-size: 48px;
   position: fixed;
   top: 0;
   left: 0;
@@ -19,13 +19,35 @@
 }
 
 .duk.is-paused {
-  opacity: 0.4;
+  opacity: 0.45;
 }
 
 .duk.is-gone {
   visibility: hidden;
   opacity: 0;
   pointer-events: none;
+}
+
+.duk__shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 1px;
+  width: 68%;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(27, 27, 24, 0.24) 0%, rgba(27, 27, 24, 0) 74%);
+  transform: translateX(-50%);
+  transition: width 180ms ease, opacity 180ms ease;
+  pointer-events: none;
+}
+
+.duk.is-sleeping .duk__shadow {
+  width: 82%;
+}
+
+.duk.is-dragging .duk__shadow {
+  width: 48%;
+  opacity: 0.5;
 }
 
 .duk__body {
@@ -53,7 +75,7 @@
 .duk__body:focus-visible {
   outline: 2px solid var(--focus, #0B5FFF);
   outline-offset: 4px;
-  border-radius: 14px;
+  border-radius: 12px;
 }
 
 .duk__canvas {
@@ -62,9 +84,9 @@
   height: 100%;
   image-rendering: crisp-edges;
   image-rendering: pixelated;
-  filter: drop-shadow(0 5px 6px rgba(27, 27, 24, 0.16));
+  filter: drop-shadow(0 3px 4px rgba(27, 27, 24, 0.16));
   transform-origin: 50% 100%;
-  transition: transform 180ms ease;
+  transition: transform 160ms ease;
   -webkit-user-drag: none;
 }
 
@@ -73,7 +95,7 @@
 }
 
 .duk.is-dragging .duk__canvas {
-  transform: rotate(7deg) translateY(-2px);
+  transform: rotate(8deg) translateY(-3px);
 }
 
 .duk.is-reacting .duk__canvas {
@@ -81,11 +103,15 @@
 }
 
 .duk.is-quaking .duk__canvas {
-  animation: duk-wiggle 460ms ease-in-out 1;
+  animation: duk-wiggle 440ms ease-in-out 1;
+}
+
+.duk.is-glaring .duk__canvas {
+  animation: duk-ruffle 320ms ease-in-out 1;
 }
 
 .duk.is-arriving .duk__canvas {
-  animation: duk-pop 520ms cubic-bezier(0.2, 1.5, 0.4, 1) 1;
+  animation: duk-pop 480ms cubic-bezier(0.2, 1.5, 0.4, 1) 1;
 }
 
 /* Thought bubble */
@@ -96,34 +122,51 @@
   left: 0;
   z-index: 2;
   width: max-content;
-  max-width: 168px;
-  padding: 6px 10px;
+  max-width: 224px;
+  padding: 7px 10px;
   border: 1px solid var(--border, #E7E2D6);
-  border-radius: 12px;
+  border-radius: 11px;
   background: var(--surface, #FFFFFF);
   color: var(--ink, #1B1B18);
-  box-shadow: 0 8px 20px rgba(27, 27, 24, 0.12);
+  box-shadow: 0 8px 20px rgba(27, 27, 24, 0.13);
   font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.72rem;
-  line-height: 1.35;
+  font-size: 0.71rem;
+  line-height: 1.38;
   letter-spacing: -0.01em;
-  white-space: nowrap;
+  text-align: left;
+  white-space: normal;
+  word-wrap: break-word;
   opacity: 0;
   transform: translateY(5px) scale(0.94);
   transform-origin: 50% 100%;
-  transition: opacity 180ms ease, transform 180ms cubic-bezier(0.2, 1.2, 0.4, 1);
+  transition: opacity 170ms ease, transform 170ms cubic-bezier(0.2, 1.2, 0.4, 1), border-color 170ms ease;
   pointer-events: none;
+}
+
+.duk[data-duk-mood="angry"] .duk__bubble {
+  border-color: var(--danger, #B42318);
+}
+
+.duk[data-duk-mood="proud"] .duk__bubble,
+.duk[data-duk-mood="excited"] .duk__bubble {
+  border-color: var(--accent, #FF6B35);
+}
+
+.duk[data-duk-mood="fact"] .duk__bubble {
+  border-color: var(--green, #3F6A4B);
 }
 
 .duk__bubble::after {
   content: "";
   position: absolute;
-  left: var(--duk-tail, 24px);
+  left: var(--duk-tail, 18px);
   bottom: -5px;
   width: 8px;
   height: 8px;
-  border-right: 1px solid var(--border, #E7E2D6);
-  border-bottom: 1px solid var(--border, #E7E2D6);
+  border-right: 1px solid inherit;
+  border-bottom: 1px solid inherit;
+  border-right-color: inherit;
+  border-bottom-color: inherit;
   background: var(--surface, #FFFFFF);
   transform: rotate(45deg);
 }
@@ -142,23 +185,51 @@
 .duk--bubble-below .duk__bubble::after {
   top: -5px;
   bottom: auto;
-  border: 0;
-  border-top: 1px solid var(--border, #E7E2D6);
-  border-left: 1px solid var(--border, #E7E2D6);
+  border-right: 0;
+  border-bottom: 0;
+  border-top: 1px solid inherit;
+  border-left: 1px solid inherit;
+  border-top-color: inherit;
+  border-left-color: inherit;
+}
+
+/* Pixel emote indicator (! / ? / +) */
+.duk__emote {
+  position: absolute;
+  top: 4px;
+  right: -13px;
+  z-index: 3;
+  display: none;
+  padding: 1px 4px;
+  border-radius: 6px;
+  background: var(--surface, #FFFFFF);
+  border: 1px solid var(--border, #E7E2D6);
+  color: var(--accent, #FF6B35);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1.1;
+  pointer-events: none;
+  box-shadow: 0 2px 6px rgba(27, 27, 24, 0.12);
+}
+
+.duk__emote.is-visible {
+  display: inline-block;
+  animation: duk-emote-bob 1.2s ease-in-out infinite;
 }
 
 /* Sleep cues */
 .duk__zzz {
   position: absolute;
-  top: -2px;
-  right: 2px;
+  top: 4px;
+  right: -4px;
   z-index: 3;
   display: none;
-  width: 28px;
-  height: 26px;
+  width: 24px;
+  height: 22px;
   color: var(--ink-soft, #56534C);
   font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.68rem;
+  font-size: 0.62rem;
   font-weight: 700;
   pointer-events: none;
 }
@@ -176,14 +247,14 @@
 }
 
 .duk__zzz span:nth-child(2) {
-  left: 9px;
-  font-size: 0.82rem;
+  left: 7px;
+  font-size: 0.74rem;
   animation-delay: 0.9s;
 }
 
 .duk__zzz span:nth-child(3) {
-  left: 18px;
-  font-size: 0.95rem;
+  left: 14px;
+  font-size: 0.85rem;
   animation-delay: 1.8s;
 }
 
@@ -198,8 +269,8 @@
 
 .duk__puff span {
   position: absolute;
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 2px;
   background: var(--surface-soft, #F4F1E7);
   box-shadow: 0 1px 3px rgba(27, 27, 24, 0.16);
@@ -207,25 +278,25 @@
 }
 
 .duk.is-vanishing .duk__canvas {
-  animation: duk-puff 560ms ease-in forwards;
+  animation: duk-puff 540ms ease-in forwards;
 }
 
 .duk.is-vanishing .duk__puff span {
-  animation: duk-puff-dot 620ms ease-out forwards;
+  animation: duk-puff-dot 600ms ease-out forwards;
 }
 
-.duk__puff span:nth-child(1) { left: 4px;  top: 30px; animation-delay: 30ms; }
-.duk__puff span:nth-child(2) { left: 16px; top: 16px; animation-delay: 90ms; }
-.duk__puff span:nth-child(3) { left: 30px; top: 8px;  animation-delay: 40ms; }
-.duk__puff span:nth-child(4) { left: 40px; top: 24px; animation-delay: 110ms; }
-.duk__puff span:nth-child(5) { left: 50px; top: 12px; animation-delay: 70ms; }
-.duk__puff span:nth-child(6) { left: 24px; top: 44px; animation-delay: 130ms; }
+.duk__puff span:nth-child(1) { left: 3px;  top: 22px; animation-delay: 30ms; }
+.duk__puff span:nth-child(2) { left: 12px; top: 12px; animation-delay: 90ms; }
+.duk__puff span:nth-child(3) { left: 22px; top: 6px;  animation-delay: 40ms; }
+.duk__puff span:nth-child(4) { left: 30px; top: 18px; animation-delay: 110ms; }
+.duk__puff span:nth-child(5) { left: 38px; top: 10px; animation-delay: 70ms; }
+.duk__puff span:nth-child(6) { left: 18px; top: 32px; animation-delay: 130ms; }
 
 @keyframes duk-hop {
-  0%   { transform: translateY(0); }
-  35%  { transform: translateY(-9px) rotate(-3deg); }
-  65%  { transform: translateY(-4px) rotate(2deg); }
-  100% { transform: translateY(0); }
+  0%   { transform: translateY(0) scale(1); }
+  35%  { transform: translateY(-8px) scale(0.94, 1.06) rotate(-3deg); }
+  70%  { transform: translateY(-2px) scale(1.05, 0.95) rotate(2deg); }
+  100% { transform: translateY(0) scale(1); }
 }
 
 @keyframes duk-wiggle {
@@ -235,8 +306,14 @@
   70% { transform: rotate(-3deg); }
 }
 
+@keyframes duk-ruffle {
+  0%, 100% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-2px) scale(1.08, 0.94); }
+  70% { transform: translateY(0) scale(0.97, 1.03); }
+}
+
 @keyframes duk-pop {
-  0%   { transform: scale(0.3) translateY(10px); opacity: 0; }
+  0%   { transform: scale(0.3) translateY(8px); opacity: 0; }
   55%  { transform: scale(1.08) translateY(-2px); opacity: 1; }
   100% { transform: scale(1) translateY(0); }
 }
@@ -250,20 +327,30 @@
 @keyframes duk-puff-dot {
   0%   { opacity: 0; transform: translateY(4px) scale(0.6); }
   30%  { opacity: 0.9; }
-  100% { opacity: 0; transform: translateY(-16px) scale(1.1); }
+  100% { opacity: 0; transform: translateY(-14px) scale(1.1); }
 }
 
 @keyframes duk-zzz {
-  0%   { opacity: 0; transform: translateY(5px) translateX(0); }
-  8%   { opacity: 0.95; }
-  72%  { opacity: 0.8; }
-  100% { opacity: 0; transform: translateY(-12px) translateX(5px); }
+  0%   { opacity: 0; transform: translateY(4px) translateX(0); }
+  10%  { opacity: 0.95; }
+  75%  { opacity: 0.8; }
+  100% { opacity: 0; transform: translateY(-10px) translateX(4px); }
+}
+
+@keyframes duk-emote-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
 }
 
 @media (max-width: 480px) {
+  .duk {
+    --duk-size: 42px;
+  }
+
   .duk__bubble {
-    max-width: 148px;
-    font-size: 0.68rem;
+    max-width: 184px;
+    padding: 6px 9px;
+    font-size: 0.67rem;
   }
 }
 
