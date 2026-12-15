@@ -160,3 +160,60 @@ if (dock && contact && "IntersectionObserver" in window) {
   window.addEventListener("resize", updateDock);
   updateDock();
 }
+
+Array.prototype.forEach.call(document.querySelectorAll("[data-feedback-form]"), function (form) {
+  var status = form.querySelector("[data-feedback-status]");
+  var message = form.querySelector("textarea[name=message]");
+  var project = form.getAttribute("data-project") || "Portfolio";
+
+  function setFeedbackStatus(state, text) {
+    if (!status) {
+      return;
+    }
+    if (state) {
+      status.dataset.state = state;
+    } else {
+      status.removeAttribute("data-state");
+    }
+    status.textContent = text;
+  }
+
+  form.addEventListener("input", function () {
+    if (status && status.dataset.state === "error") {
+      setFeedbackStatus("", "");
+    }
+  });
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    if (!message || message.value.trim().length < 4) {
+      setFeedbackStatus("error", "Add a short message so I know what to look at.");
+      if (message) {
+        message.focus();
+      }
+      return;
+    }
+
+    var data = new FormData(form);
+    var kind = data.get("kind") === "bug" ? "Bug report" : "Review";
+    var name = String(data.get("name") || "").trim();
+    var context = String(data.get("context") || "").trim();
+    var body = [
+      kind + " for " + project,
+      "",
+      message.value.trim(),
+      "",
+      name ? "From: " + name : "",
+      context ? "Context: " + context : "",
+      "Page: " + window.location.href
+    ].filter(Boolean).join("\n");
+    var subject = (kind === "Bug report" ? "[Bug] " : "Review: ") + project;
+    var href = "mailto:aashishsahutwi@gmail.com" +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(body);
+
+    setFeedbackStatus("", "Opening your email app with this " + kind.toLowerCase() + "…");
+    window.location.href = href;
+  });
+});

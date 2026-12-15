@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="BGedit by Ashish Sahu — a lightweight, offline live wallpaper engine for Windows with 4K GPU-accelerated playback, auto-pause, and no tracking. Download the v0.1.0 setup.exe.">
   <title>BGedit · Ashish Sahu</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%80%EF%B8%8F%3C/text%3E%3C/svg%3E">
@@ -19,8 +19,22 @@
   </script>
   <link rel="stylesheet" href="assets/css/styles.css">
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/gub.js" defer></script>
 </head>
 <body>
+  <div class="mythic-scene" aria-hidden="true">
+    <span class="mythic-scene__veil"></span>
+    <span class="mythic-scene__dragon"></span>
+    <span class="mythic-scene__dragon mythic-scene__dragon--rear"></span>
+    <span class="mythic-scene__pearl"></span>
+    <i class="mythic-scene__ember"></i>
+    <i class="mythic-scene__ember"></i>
+    <i class="mythic-scene__ember"></i>
+    <i class="mythic-scene__ember"></i>
+    <i class="mythic-scene__ember"></i>
+    <i class="mythic-scene__ember"></i>
+  </div>
+
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -77,6 +91,37 @@
         <h2>Good to know</h2>
         <p>v0.1.0 is an early release. If something looks off or a feature is missing, email me and it goes straight onto my list.</p>
       </article>
+
+      <aside class="feedback-panel" aria-labelledby="feedback-title-bgedit">
+        <div class="feedback-panel__head">
+          <span class="feedback-panel__badge">Feedback</span>
+          <h2 id="feedback-title-bgedit">Review BGedit or report a bug</h2>
+          <p class="feedback-panel__intro">Tell me what works, what feels awkward, or what broke. This opens your email app with a prefilled message — nothing sends until you send it.</p>
+        </div>
+        <form class="feedback-form" data-feedback-form data-project="BGedit" novalidate>
+          <fieldset class="feedback-kind">
+            <legend>What are you sending?</legend>
+            <label><input type="radio" name="kind" value="review" checked> A review</label>
+            <label><input type="radio" name="kind" value="bug"> A bug report</label>
+          </fieldset>
+          <div class="feedback-grid">
+            <label class="feedback-field" for="feedback-name-bgedit"><span class="feedback-field__title">Name <span>(optional)</span></span>
+              <input id="feedback-name-bgedit" name="name" type="text" autocomplete="name" placeholder="Your name">
+            </label>
+            <label class="feedback-field" for="feedback-context-bgedit"><span class="feedback-field__title">Page or device <span>(optional)</span></span>
+              <input id="feedback-context-bgedit" name="context" type="text" placeholder="e.g. Windows 11, Chrome">
+            </label>
+          </div>
+          <label class="feedback-field" for="feedback-message-bgedit">Message
+            <textarea id="feedback-message-bgedit" name="message" rows="4" required placeholder="What works? What should I fix?"></textarea>
+          </label>
+          <div class="feedback-form__foot">
+            <button type="submit" class="button button--primary">Open email draft</button>
+            <p class="feedback-form__note">Static site, no backend: your email app handles the send.</p>
+          </div>
+          <p class="feedback-form__status" data-feedback-status role="status" aria-live="polite"></p>
+        </form>
+      </aside>
     </section>
   </main>
 

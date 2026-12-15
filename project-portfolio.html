@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Portfolio by Ashish Sahu — a bright, honest site built in public with plain HTML, CSS, and JavaScript. Five color themes, accessible forms, and no tracking.">
   <title>Portfolio · Ashish Sahu</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%80%EF%B8%8F%3C/text%3E%3C/svg%3E">
@@ -19,8 +19,22 @@
   </script>
   <link rel="stylesheet" href="assets/css/styles.css">
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/gub.js" defer></script>
 </head>
 <body>
+  <div class="mythic-scene" aria-hidden="true">
+    <span class="mythic-scene__veil"></span>
+    <span class="mythic-scene__dragon"></span>
+    <span class="mythic-scene__dragon mythic-scene__dragon--rear"></span>
+    <span class="mythic-scene__pearl"></span>
+    <i class="mythic-scene__ember"></i>
+    <i class="mythic-scene__ember"></i>
+    <i class="mythic-scene__ember"></i>
+    <i class="mythic-scene__ember"></i>
+    <i class="mythic-scene__ember"></i>
+    <i class="mythic-scene__ember"></i>
+  </div>
+
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -66,6 +80,7 @@
           <li>Responsive layout that holds up down to small phones</li>
           <li>Accessible forms with real labels, focus states, and live status messages</li>
           <li>Respects reduced-motion preferences</li>
+          <li>A theme-aware dragon backdrop and Gub, a draggable frog-cat-glider</li>
           <li>Static, fast, and tracking-free</li>
           <li>Floating contact dock for email, Instagram, and GitHub</li>
         </ul>
@@ -76,6 +91,37 @@
         <h2>Good to know</h2>
         <p>If a theme looks off, a link is broken, or something feels hard to use, email me — bug reports are genuinely welcome here.</p>
       </article>
+
+      <aside class="feedback-panel" aria-labelledby="feedback-title-portfolio">
+        <div class="feedback-panel__head">
+          <span class="feedback-panel__badge">Feedback</span>
+          <h2 id="feedback-title-portfolio">Review the site or report a bug</h2>
+          <p class="feedback-panel__intro">Found a theme that reads badly, a control that fights your thumb, or a link that wanders off? Tell me below. This opens your email app with a prefilled message — nothing sends until you send it.</p>
+        </div>
+        <form class="feedback-form" data-feedback-form data-project="Portfolio" novalidate>
+          <fieldset class="feedback-kind">
+            <legend>What are you sending?</legend>
+            <label><input type="radio" name="kind" value="review" checked> A review</label>
+            <label><input type="radio" name="kind" value="bug"> A bug report</label>
+          </fieldset>
+          <div class="feedback-grid">
+            <label class="feedback-field" for="feedback-name-portfolio"><span class="feedback-field__title">Name <span>(optional)</span></span>
+              <input id="feedback-name-portfolio" name="name" type="text" autocomplete="name" placeholder="Your name">
+            </label>
+            <label class="feedback-field" for="feedback-context-portfolio"><span class="feedback-field__title">Page or device <span>(optional)</span></span>
+              <input id="feedback-context-portfolio" name="context" type="text" placeholder="e.g. iPhone 13, Safari">
+            </label>
+          </div>
+          <label class="feedback-field" for="feedback-message-portfolio">Message
+            <textarea id="feedback-message-portfolio" name="message" rows="4" required placeholder="What works? What should I fix?"></textarea>
+          </label>
+          <div class="feedback-form__foot">
+            <button type="submit" class="button button--primary">Open email draft</button>
+            <p class="feedback-form__note">Static site, no backend: your email app handles the send.</p>
+          </div>
+          <p class="feedback-form__status" data-feedback-status role="status" aria-live="polite"></p>
+        </form>
+      </aside>
     </section>
   </main>
 
