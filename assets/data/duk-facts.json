@@ -1,58 +1,58 @@
 {
-  "updatedAt": "2026-12-15T13:07:31Z",
+  "updatedAt": "2026-12-16T06:32:30Z",
   "source": "Google News RSS, Hacker News, Wikipedia On This Day + curated fallback",
   "items": [
-    {
-      "category": "news",
-      "text": "Tech news: Apple Releases iOS 27.3 with Smarter Siri AI, Redesigned Health App and More"
-    },
-    {
-      "category": "news",
-      "text": "Tech news: Apple delays controversial always-on AI features for its newest watches"
-    },
     {
       "category": "news",
       "text": "Tech news: OpenAI launches Skydive as 'fastest way for AI to operate a computer'"
     },
     {
       "category": "news",
-      "text": "Tech news: Apple Releases tvOS 27.3 With New Features for Apple TV 4K"
+      "text": "Tech news: Apple Releases iOS 27.3 and macOS 27.3 To Fix 283 Security Vulnerabilities…"
+    },
+    {
+      "category": "news",
+      "text": "Tech news: Apple delays AI features that allow Apple Watch to listen to and summarize…"
+    },
+    {
+      "category": "news",
+      "text": "Tech news: When Google’s AI Told a Teen to Cut Off Her Parents"
     },
     {
       "category": "science",
-      "text": "Science news: Geminid meteor shower"
+      "text": "Science news: Geminid Meteor Shower 2026: Origin, Features and Facts"
     },
     {
       "category": "science",
-      "text": "Science news: India’s prototype ‘mini’ neutrino observatory tracks elusive muons near the…"
+      "text": "Science news: Roman telescope reaches L2 orbit after brief burn"
     },
     {
       "category": "science",
-      "text": "Science news: Stepping stone to amino acids discovered on Titan"
+      "text": "Science news: Molecule that could lead to amino acids detected on Saturn's moon Titan |…"
     },
     {
       "category": "dev",
-      "text": "Dev buzz: Principles of Loop Engineering"
+      "text": "Dev buzz: Researcher releases iOS zero-day after no response from Apple"
     },
     {
       "category": "dev",
-      "text": "Dev buzz: GPT-6.3 Astra is a beast at video creation and 3D modeling"
+      "text": "Dev buzz: Privacy and Security Notice: Health100 Personal Health Records Privacy Policy"
     },
     {
       "category": "dev",
-      "text": "Dev buzz: DeepSeek-v4.1-Flash-1214"
+      "text": "Dev buzz: Gemini Decision 2"
     },
     {
       "category": "history",
-      "text": "On this day (1970): The Soviet spacecraft Venera 7 touched down on the surface of Venus…"
+      "text": "On this day (2012): A woman was gang-raped and fatally assaulted on a bus in Delhi, generating…"
     },
     {
       "category": "history",
-      "text": "On this day (1945): The US-led occupying forces ordered the government of Japan to cease state…"
+      "text": "On this day (1997): Amid an outbreak of bovine spongiform encephalopathy, the British…"
     },
     {
       "category": "history",
-      "text": "On this day (1939): The American historical epic film Gone With the Wind, adapted from…"
+      "text": "On this day (1997): \"Dennō Senshi Porygon\", an episode of the Japanese television series…"
     },
     {
       "category": "fact",
