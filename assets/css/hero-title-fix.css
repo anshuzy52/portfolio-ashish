@@ -1,0 +1,12 @@
+/* ============================================================
+   Hero title wave placement fix (additive, overrides hero-title.css)
+   hero-title.css positions .hero__wave with left: 9.55em, but the
+   wave's own font-size is 0.48em of the title, so that value lands
+   over "Ashish" instead of after "Sahu".
+   The title is 9.75em wide; 97.9% of that is 9.55em of the title,
+   which keeps the hand at the end of the second line at every size.
+   ============================================================ */
+
+.hero__title .hero__wave {
+  left: 97.9%;
+}
