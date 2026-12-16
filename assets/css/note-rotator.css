@@ -1,0 +1,39 @@
+/* Change 2: rotate the three existing note items one at a time.
+   Everything is scoped to .note-rotator, which the script only adds after it
+   has taken over. Without JS (or with reduced motion) the note stays a list. */
+.note__list.note-rotator {
+  display: grid;
+  gap: 0;
+}
+
+.note__list.note-rotator li {
+  grid-area: 1 / 1;
+  align-self: start;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 10px, 0);
+  transition: opacity 420ms ease, transform 420ms ease, visibility 0s linear 420ms;
+  will-change: opacity, transform;
+}
+
+.note__list.note-rotator li.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 420ms ease, transform 420ms ease, visibility 0s linear 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note__list.note-rotator {
+    gap: 12px;
+  }
+
+  .note__list.note-rotator li {
+    grid-area: auto;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}

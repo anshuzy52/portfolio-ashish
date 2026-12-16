@@ -1,0 +1,357 @@
+/* ============================================================
+   Dune theme — additive stylesheet
+   Loaded after styles.css. Removing this file restores the original
+   palette, background and theme switcher. Only transform and opacity
+   are animated here.
+   ============================================================ */
+
+/* Override every existing palette (including the five data-theme variants). */
+:root[data-theme],
+:root:not([data-theme]) {
+  color-scheme: light;
+  --bg: #E39A5C;
+  --surface: #FFF6E6;
+  --surface-soft: #FBE7C9;
+  --ink: #24140D;
+  --ink-soft: #4A2A1B;
+  --accent: #923716;
+  --accent-soft: #F4D3A6;
+  --green: #2E3A1C;
+  --green-soft: #E8E3C0;
+  --border: #DDBC90;
+  --focus: #0B2E6F;
+  --danger: #9F1D12;
+  --header-bg: rgba(255, 231, 197, 0.8);
+  --section-soft: rgba(255, 240, 218, 0.62);
+  --on-accent: #FFF7EA;
+  --icon-on-accent: rgba(255, 255, 255, 0.68);
+  --glow-warm: rgba(255, 190, 110, 0.4);
+  --glow-green: rgba(255, 220, 160, 0.22);
+  --glow-accent: rgba(146, 55, 22, 0.08);
+  --dot-color: transparent;
+  --shadow: 0 18px 40px rgba(72, 28, 10, 0.22);
+  --shadow-soft: 0 12px 32px rgba(72, 28, 10, 0.16);
+  --shadow-hover: 0 16px 32px rgba(72, 28, 10, 0.26);
+  --accent-ring: rgba(146, 55, 22, 0.3);
+  --accent-ring-strong: rgba(146, 55, 22, 0.42);
+}
+
+/* The palette is fixed for this theme, so the old palette switcher has no
+   visible effect while this file is loaded. Removing it brings the switcher back. */
+.theme-switcher {
+  display: none;
+}
+
+/* ---------- Sunset sky ---------- */
+body {
+  background-color: #D98A55;
+  background-image:
+    radial-gradient(
+      circle at 76% 32%,
+      rgba(255, 245, 205, 0.95) 0 4.4vmin,
+      rgba(255, 201, 122, 0.55) 4.6vmin,
+      rgba(255, 182, 96, 0) 22vmin
+    ),
+    linear-gradient(
+      180deg,
+      #6B456D 0%,
+      #956078 13%,
+      #C67B64 28%,
+      #DE8F58 46%,
+      #E9A65C 64%,
+      #F0C17E 82%,
+      #F5D8A4 100%
+    );
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* CSS-only drifting sand haze and dust motes. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -12%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255, 235, 190, 0.55) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 70% 60%, rgba(255, 225, 170, 0.45) 0 1.2px, transparent 2px),
+    radial-gradient(ellipse at 30% 70%, rgba(255, 206, 140, 0.18), transparent 55%),
+    radial-gradient(ellipse at 75% 25%, rgba(255, 225, 180, 0.16), transparent 50%);
+  background-size: 170px 150px, 230px 210px, 100% 100%, 100% 100%;
+  background-position: 0 0, 40px 60px, 0 0, 0 0;
+  animation: dune-haze-drift 38s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes dune-haze-drift {
+  from {
+    opacity: 0.4;
+    transform: translate3d(-2%, 0, 0);
+  }
+
+  to {
+    opacity: 0.6;
+    transform: translate3d(2%, -1.2%, 0);
+  }
+}
+
+/* ---------- Scenic layer (injected by dune.js) ---------- */
+.dune-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ---------- Ornithopter ---------- */
+.dune-ornithopter {
+  position: absolute;
+  top: clamp(88px, 15vh, 160px);
+  left: 0;
+  width: clamp(112px, 13vw, 184px);
+  opacity: 0.68;
+  animation: dune-ornithopter-drift 74s linear infinite;
+  will-change: transform;
+}
+
+.dune-ornithopter__bob {
+  animation: dune-ornithopter-bob 5.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.dune-ornithopter svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.dune-orn__wing {
+  transform-box: view-box;
+  transform-origin: 126px 60px;
+  will-change: transform;
+}
+
+.dune-orn__wing--upper {
+  animation: dune-wing-upper 260ms ease-in-out infinite alternate;
+}
+
+.dune-orn__wing--lower {
+  animation: dune-wing-lower 260ms ease-in-out infinite alternate;
+}
+
+@keyframes dune-ornithopter-drift {
+  from {
+    transform: translate3d(-24vw, 0, 0);
+  }
+
+  to {
+    transform: translate3d(124vw, 0, 0);
+  }
+}
+
+@keyframes dune-ornithopter-bob {
+  0%,
+  100% {
+    transform: translate3d(0, -7px, 0) rotate(-1.5deg);
+  }
+
+  50% {
+    transform: translate3d(0, 8px, 0) rotate(1.8deg);
+  }
+}
+
+@keyframes dune-wing-upper {
+  from {
+    transform: rotate(-7deg);
+  }
+
+  to {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes dune-wing-lower {
+  from {
+    transform: rotate(7deg);
+  }
+
+  to {
+    transform: rotate(-5deg);
+  }
+}
+
+/* ---------- Layered dune footer ---------- */
+.dune-dunes {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  line-height: 0;
+}
+
+.dune-dunes svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.dune-dunes--back {
+  z-index: 1;
+  height: clamp(112px, 19vh, 200px);
+}
+
+.dune-dunes--mid {
+  z-index: 3;
+  height: clamp(86px, 14vh, 150px);
+}
+
+.dune-dunes--front {
+  z-index: 4;
+  height: clamp(58px, 9vh, 100px);
+}
+
+/* ---------- Sandworm ---------- */
+.dune-worm {
+  position: absolute;
+  bottom: calc(-1 * clamp(42px, 9vh, 96px));
+  left: var(--dune-worm-left, 68%);
+  z-index: 2;
+  width: clamp(92px, 16vh, 150px);
+  height: clamp(220px, 36vh, 340px);
+  opacity: 0;
+  transition: opacity 300ms ease;
+  will-change: transform, opacity;
+}
+
+.dune-worm.is-visible {
+  opacity: 1;
+}
+
+.dune-worm__breath {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+}
+
+.dune-worm.is-settled .dune-worm__breath {
+  animation: dune-worm-breathe 4.8s ease-in-out infinite;
+}
+
+.dune-worm svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+@keyframes dune-worm-breathe {
+  0%,
+  100% {
+    transform: scale(1, 1) rotate(0deg);
+  }
+
+  45% {
+    transform: scale(1.025, 1.035) rotate(0.6deg);
+  }
+
+  70% {
+    transform: scale(1.012, 0.985) rotate(-0.4deg);
+  }
+}
+
+/* Sand puffs thrown up at the landing point. */
+.dune-puff {
+  position: absolute;
+  z-index: 5;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FCE3B0, #D9A05F 70%, rgba(217, 160, 95, 0) 72%);
+  opacity: 0;
+  animation: dune-puff 950ms cubic-bezier(0.2, 0.7, 0.3, 1) var(--puff-delay, 0ms) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes dune-puff {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.4);
+  }
+
+  15% {
+    opacity: 0.95;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--puff-x, 0px), var(--puff-y, -50px), 0) scale(var(--puff-s, 1.6));
+  }
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 640px) {
+  .dune-ornithopter {
+    top: clamp(76px, 12vh, 120px);
+    width: clamp(96px, 24vw, 132px);
+  }
+
+  .dune-worm {
+    bottom: calc(-1 * clamp(24px, 5vh, 46px));
+    width: clamp(78px, 11vh, 96px);
+    height: clamp(190px, 30vh, 240px);
+  }
+
+  /* Full-strength worm behind small-screen paragraphs would fight the text.
+     A lighter silhouette keeps body copy readable while still showing the worm. */
+  .dune-worm.is-visible {
+    opacity: 0.42;
+  }
+
+  .dune-dunes--back {
+    height: clamp(96px, 16vh, 140px);
+  }
+
+  .dune-dunes--mid {
+    height: clamp(72px, 12vh, 106px);
+  }
+
+  .dune-dunes--front {
+    height: clamp(50px, 8vh, 72px);
+  }
+}
+
+/* ---------- Reduced motion: keep the scene, stop the big movement ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    animation: none !important;
+    opacity: 0.45;
+    transform: none;
+  }
+
+  .dune-ornithopter {
+    top: 11vh;
+    right: 5vw;
+    left: auto;
+    animation: none !important;
+    opacity: 0.58;
+  }
+
+  .dune-ornithopter__bob,
+  .dune-orn__wing--upper,
+  .dune-orn__wing--lower,
+  .dune-worm.is-settled .dune-worm__breath {
+    animation: none !important;
+  }
+
+  .dune-puff {
+    display: none;
+  }
+}
