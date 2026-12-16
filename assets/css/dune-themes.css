@@ -1,0 +1,313 @@
+/* ============================================================
+   Dune theme variants + restored theme switcher (additive)
+   Loaded after styles.css and theme-dune.css.
+   - Brings back the existing header theme-switcher button.
+   - Gives each of the site's five saved themes its own Dune look:
+     bright = sunset, dark = midnight dunes, purple = violet dusk,
+     pink = rose dusk, yellow = amber daylight.
+   - Adds neon red/cyan accent tokens used only by the new
+     contact showcase and intro drum.
+   Removing this file restores the single fixed Dune palette and
+   hides the switcher again (theme-dune.css still does that).
+   ============================================================ */
+
+:root {
+  --neon-red: #FF3B5C;
+  --neon-cyan: #45F3FF;
+}
+
+/* Bring the button back (theme-dune.css sets display: none). */
+.theme-switcher {
+  display: inline-flex;
+}
+
+/* Subpages don't load theme-dune.css, so reset the base dotted background
+   sizing before painting the Dune sky gradients below. */
+:root[data-theme] body,
+:root:not([data-theme]) body {
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* ---------- Bright: sunset dunes (default) ---------- */
+:root[data-theme="bright"],
+:root:not([data-theme]) {
+  color-scheme: light;
+  --bg: #E39A5C;
+  --surface: #FFF6E6;
+  --surface-soft: #FBE7C9;
+  --ink: #24140D;
+  --ink-soft: #4A2A1B;
+  --accent: #923716;
+  --accent-soft: #F4D3A6;
+  --green: #2E3A1C;
+  --green-soft: #E8E3C0;
+  --border: #DDBC90;
+  --focus: #0B2E6F;
+  --danger: #9F1D12;
+  --header-bg: rgba(255, 231, 197, 0.8);
+  --section-soft: rgba(255, 240, 218, 0.62);
+  --on-accent: #FFF7EA;
+  --icon-on-accent: rgba(255, 255, 255, 0.68);
+  --glow-warm: rgba(255, 190, 110, 0.4);
+  --glow-green: rgba(255, 220, 160, 0.22);
+  --glow-accent: rgba(146, 55, 22, 0.08);
+  --dot-color: transparent;
+  --shadow: 0 18px 40px rgba(72, 28, 10, 0.22);
+  --shadow-soft: 0 12px 32px rgba(72, 28, 10, 0.16);
+  --shadow-hover: 0 16px 32px rgba(72, 28, 10, 0.26);
+  --accent-ring: rgba(146, 55, 22, 0.3);
+  --accent-ring-strong: rgba(146, 55, 22, 0.42);
+}
+
+:root[data-theme="bright"] body,
+:root:not([data-theme]) body {
+  background-color: #D98A55;
+  background-image:
+    radial-gradient(
+      circle at 76% 32%,
+      rgba(255, 245, 205, 0.95) 0 4.4vmin,
+      rgba(255, 201, 122, 0.55) 4.6vmin,
+      rgba(255, 182, 96, 0) 22vmin
+    ),
+    linear-gradient(
+      180deg,
+      #6B456D 0%,
+      #956078 13%,
+      #C67B64 28%,
+      #DE8F58 46%,
+      #E9A65C 64%,
+      #F0C17E 82%,
+      #F5D8A4 100%
+    );
+}
+
+/* ---------- Dark: midnight dunes ---------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0F1224;
+  --surface: #1B2038;
+  --surface-soft: #252C4A;
+  --ink: #F4EEE4;
+  --ink-soft: #BFC7DD;
+  --accent: #FF5D6C;
+  --accent-soft: #3B2033;
+  --green: #59E1E8;
+  --green-soft: #173B42;
+  --border: #38416A;
+  --focus: #59E1E8;
+  --danger: #FF8078;
+  --header-bg: rgba(15, 18, 36, 0.82);
+  --section-soft: rgba(20, 25, 48, 0.72);
+  --on-accent: #1B0A10;
+  --icon-on-accent: rgba(255, 255, 255, 0.12);
+  --glow-warm: rgba(255, 93, 108, 0.32);
+  --glow-green: rgba(89, 225, 232, 0.24);
+  --glow-accent: rgba(255, 93, 108, 0.12);
+  --dot-color: rgba(255, 255, 255, 0.06);
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.34);
+  --shadow-hover: 0 16px 32px rgba(0, 0, 0, 0.5);
+  --accent-ring: rgba(255, 93, 108, 0.34);
+  --accent-ring-strong: rgba(255, 93, 108, 0.5);
+}
+
+:root[data-theme="dark"] body {
+  background-color: #0B0E1C;
+  background-image:
+    radial-gradient(
+      circle at 76% 30%,
+      rgba(244, 238, 214, 0.95) 0 3.8vmin,
+      rgba(160, 205, 255, 0.28) 4vmin,
+      rgba(90, 140, 255, 0) 20vmin
+    ),
+    radial-gradient(circle at 18% 72%, rgba(255, 93, 108, 0.2), transparent 42%),
+    radial-gradient(circle at 82% 78%, rgba(89, 225, 232, 0.16), transparent 46%),
+    linear-gradient(
+      180deg,
+      #070A18 0%,
+      #10152E 32%,
+      #1C2246 56%,
+      #2D2A52 76%,
+      #4A3B62 100%
+    );
+}
+
+:root[data-theme="dark"] .dune-dunes svg,
+:root[data-theme="dark"] .sandworm-layer {
+  filter: brightness(0.62) saturate(0.72) hue-rotate(175deg);
+}
+
+:root[data-theme="dark"] body::after {
+  opacity: 0.34;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(120, 230, 255, 0.5) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 70% 60%, rgba(255, 120, 140, 0.42) 0 1.2px, transparent 2px),
+    radial-gradient(ellipse at 30% 70%, rgba(90, 140, 255, 0.16), transparent 55%),
+    radial-gradient(ellipse at 75% 25%, rgba(255, 93, 108, 0.14), transparent 50%);
+}
+
+/* ---------- Purple: violet dusk ---------- */
+:root[data-theme="purple"] {
+  color-scheme: light;
+  --bg: #5B3A7E;
+  --surface: #FBF5FF;
+  --surface-soft: #EFE2FA;
+  --ink: #221235;
+  --ink-soft: #4A3560;
+  --accent: #7A2FC4;
+  --accent-soft: #E7D3F7;
+  --green: #2F5D62;
+  --green-soft: #DDF0EE;
+  --border: #C9AEE3;
+  --focus: #1B6FD6;
+  --danger: #B42318;
+  --header-bg: rgba(246, 236, 255, 0.84);
+  --section-soft: rgba(248, 240, 255, 0.64);
+  --on-accent: #FFF7FF;
+  --icon-on-accent: rgba(255, 255, 255, 0.68);
+  --glow-warm: rgba(255, 150, 120, 0.36);
+  --glow-green: rgba(140, 220, 230, 0.22);
+  --glow-accent: rgba(122, 47, 196, 0.1);
+  --dot-color: transparent;
+  --shadow: 0 18px 40px rgba(31, 15, 54, 0.28);
+  --shadow-soft: 0 12px 32px rgba(31, 15, 54, 0.2);
+  --shadow-hover: 0 16px 32px rgba(31, 15, 54, 0.32);
+  --accent-ring: rgba(122, 47, 196, 0.32);
+  --accent-ring-strong: rgba(122, 47, 196, 0.46);
+}
+
+:root[data-theme="purple"] body {
+  background-color: #4B2A6B;
+  background-image:
+    radial-gradient(
+      circle at 76% 32%,
+      rgba(255, 226, 214, 0.9) 0 4.2vmin,
+      rgba(255, 158, 178, 0.48) 4.4vmin,
+      rgba(200, 110, 220, 0) 22vmin
+    ),
+    linear-gradient(
+      180deg,
+      #1F1438 0%,
+      #3B2461 22%,
+      #6B3F8F 45%,
+      #B464A8 68%,
+      #F0A27E 100%
+    );
+}
+
+/* ---------- Pink: rose dusk ---------- */
+:root[data-theme="pink"] {
+  color-scheme: light;
+  --bg: #D96C86;
+  --surface: #FFF5F7;
+  --surface-soft: #FCE3E9;
+  --ink: #3A1420;
+  --ink-soft: #6B3545;
+  --accent: #C2255C;
+  --accent-soft: #F9D2DE;
+  --green: #3A5A4A;
+  --green-soft: #E1EFE6;
+  --border: #ECC0CC;
+  --focus: #0B3E8F;
+  --danger: #9F1D12;
+  --header-bg: rgba(255, 238, 243, 0.84);
+  --section-soft: rgba(255, 244, 247, 0.66);
+  --on-accent: #FFF7F9;
+  --icon-on-accent: rgba(255, 255, 255, 0.68);
+  --glow-warm: rgba(255, 190, 160, 0.38);
+  --glow-green: rgba(190, 230, 210, 0.22);
+  --glow-accent: rgba(194, 37, 92, 0.09);
+  --dot-color: transparent;
+  --shadow: 0 18px 40px rgba(74, 20, 40, 0.24);
+  --shadow-soft: 0 12px 32px rgba(74, 20, 40, 0.17);
+  --shadow-hover: 0 16px 32px rgba(74, 20, 40, 0.28);
+  --accent-ring: rgba(194, 37, 92, 0.3);
+  --accent-ring-strong: rgba(194, 37, 92, 0.44);
+}
+
+:root[data-theme="pink"] body {
+  background-color: #B95676;
+  background-image:
+    radial-gradient(
+      circle at 76% 32%,
+      rgba(255, 240, 220, 0.94) 0 4.2vmin,
+      rgba(255, 196, 170, 0.52) 4.4vmin,
+      rgba(255, 160, 150, 0) 22vmin
+    ),
+    linear-gradient(
+      180deg,
+      #3E1E4E 0%,
+      #7D3366 20%,
+      #C25A7C 45%,
+      #E98992 70%,
+      #F7C6A6 100%
+    );
+}
+
+/* ---------- Yellow: amber daylight ---------- */
+:root[data-theme="yellow"] {
+  color-scheme: light;
+  --bg: #E9B949;
+  --surface: #FFFBEA;
+  --surface-soft: #FFF2C4;
+  --ink: #2B2108;
+  --ink-soft: #5C4A1A;
+  --accent: #9A5B00;
+  --accent-soft: #FBE3A0;
+  --green: #3E5B2A;
+  --green-soft: #E8F0CF;
+  --border: #E6CE8C;
+  --focus: #0B4EA2;
+  --danger: #9F1D12;
+  --header-bg: rgba(255, 247, 214, 0.84);
+  --section-soft: rgba(255, 250, 230, 0.68);
+  --on-accent: #FFFDF3;
+  --icon-on-accent: rgba(255, 255, 255, 0.72);
+  --glow-warm: rgba(255, 226, 150, 0.42);
+  --glow-green: rgba(230, 230, 160, 0.22);
+  --glow-accent: rgba(154, 91, 0, 0.08);
+  --dot-color: transparent;
+  --shadow: 0 18px 40px rgba(70, 46, 6, 0.22);
+  --shadow-soft: 0 12px 32px rgba(70, 46, 6, 0.15);
+  --shadow-hover: 0 16px 32px rgba(70, 46, 6, 0.26);
+  --accent-ring: rgba(154, 91, 0, 0.28);
+  --accent-ring-strong: rgba(154, 91, 0, 0.42);
+}
+
+:root[data-theme="yellow"] body {
+  background-color: #E0B24F;
+  background-image:
+    radial-gradient(
+      circle at 76% 30%,
+      rgba(255, 251, 228, 0.96) 0 4.4vmin,
+      rgba(255, 236, 170, 0.6) 4.6vmin,
+      rgba(255, 220, 130, 0) 24vmin
+    ),
+    linear-gradient(
+      180deg,
+      #4E7FA3 0%,
+      #86A9A8 22%,
+      #D0C28A 48%,
+      #F0C45E 72%,
+      #F7DA8A 100%
+    );
+}
+
+/* Smooth colour hand-off when cycling themes. */
+body,
+.site-header,
+.section--soft,
+.site-footer,
+.dock {
+  transition: background-color 400ms ease, border-color 400ms ease, color 400ms ease;
+}
+
+/* Keep the sky fixed on desktop but let mobile scroll it cheaply. */
+@media (max-width: 640px) {
+  :root[data-theme] body,
+  :root:not([data-theme]) body {
+    background-attachment: scroll;
+  }
+}

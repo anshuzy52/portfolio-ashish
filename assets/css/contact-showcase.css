@@ -1,0 +1,350 @@
+/* ============================================================
+   Contact "Say$ Hi" 3D pop-in showcase (additive)
+   - Visually replaces the old tall contact cards with a compact
+     dark stage plus small link rows underneath (same links/copy).
+   - Animation runs once when scrolled into view; reduced motion
+     shows the settled final state.
+   Removing this file + contact-showcase.js + the script tag in
+   index.html restores the original contact card layout.
+   ============================================================ */
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("https://fonts.bunny.net/playfair-display/files/playfair-display-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+.contact-links {
+  gap: 10px;
+}
+
+.contact-links > .contact-showcase {
+  margin-bottom: 6px;
+}
+
+.contact-showcase {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 14px;
+  min-height: clamp(196px, 25vw, 236px);
+  padding: clamp(22px, 4vw, 32px);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 22px;
+  background:
+    radial-gradient(120% 90% at 88% 6%, rgba(255, 59, 92, 0.28), transparent 55%),
+    radial-gradient(110% 100% at 6% 100%, rgba(69, 243, 255, 0.2), transparent 58%),
+    #0B0A16;
+  box-shadow: 0 18px 40px rgba(10, 8, 22, 0.28);
+  color: #F7F2E8;
+  transition: border-color 300ms ease, box-shadow 300ms ease;
+}
+
+.contact-showcase::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 55%, #000 10%, transparent 78%);
+  mask-image: radial-gradient(ellipse at 50% 55%, #000 10%, transparent 78%);
+}
+
+.contact-showcase::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon-red), var(--neon-cyan), transparent);
+  opacity: 0.85;
+}
+
+.contact-showcase__title {
+  margin: 0;
+  display: grid;
+  justify-items: start;
+  gap: 0.01em;
+  font-family: "Playfair Display", Vidaloka, Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  font-size: clamp(2.5rem, 6.4vw, 4.35rem);
+  line-height: 0.85;
+  perspective: 500px;
+  color: #FFF9EE;
+}
+
+.ss-word {
+  --ss-delay: 0s;
+  display: block;
+  opacity: 0;
+  transform: rotateX(120deg);
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.ss-word--second {
+  --ss-delay: 0.5s;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 24px rgba(69, 243, 255, 0.34);
+}
+
+.contact-showcase.is-playing .ss-word {
+  animation:
+    ss-show 0.01s linear var(--ss-delay) forwards,
+    ss-pop-word 0.62s cubic-bezier(0.14, 1.23, 0.33, 1.16) var(--ss-delay) forwards;
+}
+
+.ss-super {
+  position: relative;
+  display: inline-block;
+  margin-left: 0.02em;
+  font-size: 0.66em;
+  line-height: 1;
+  vertical-align: text-top;
+  color: var(--neon-red);
+  text-shadow: 0 0 12px rgba(255, 59, 92, 0.3);
+}
+
+/* Dollar-sign bars drop in after "Say$". */
+.ss-super::before {
+  --bar-width: 25%;
+  content: "";
+  position: absolute;
+  top: 34%;
+  left: 47%;
+  width: 14%;
+  height: 50%;
+  background: linear-gradient(
+    to right,
+    var(--neon-cyan) var(--bar-width),
+    transparent var(--bar-width) calc(100% - var(--bar-width)),
+    var(--neon-cyan) calc(100% - var(--bar-width))
+  );
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+}
+
+.contact-showcase.is-playing .ss-super::before {
+  animation: ss-bar-scale 0.26s linear 0.9s 1 forwards;
+}
+
+/* Small red/cyan sparkle burst on the dollar sign. */
+.ss-super::after {
+  --size: 4.6rem;
+  content: "";
+  position: absolute;
+  top: -24%;
+  left: -72%;
+  width: var(--size);
+  height: var(--size);
+  pointer-events: none;
+  background:
+    radial-gradient(circle at center, rgb(252 249 241 / 94%) 0% 7%, transparent 7% 100%),
+    conic-gradient(
+      transparent 0deg 18deg,
+      rgba(69, 243, 255, 0.5) 18deg,
+      transparent 20deg 40deg,
+      rgba(255, 59, 92, 0.55) 40deg,
+      transparent 43deg 87deg,
+      rgba(69, 243, 255, 0.48) 87deg,
+      transparent 95deg 175deg,
+      rgba(255, 59, 92, 0.46) 175deg,
+      transparent 178deg 220deg,
+      rgba(69, 243, 255, 0.44) 220deg,
+      transparent 222deg 270deg,
+      rgba(255, 59, 92, 0.52) 270deg,
+      transparent 275deg 300deg,
+      rgba(69, 243, 255, 0.48) 300deg,
+      transparent 303deg 360deg
+    );
+  border-radius: 50%;
+  clip-path: polygon(
+    50% 0,
+    59.13% 26.64%,
+    85.13% -2.35%,
+    100% 50%,
+    50% 100%,
+    0 50%,
+    31.39% 34.86%
+  );
+  filter: blur(0.6px);
+  transform: scale(0);
+}
+
+.contact-showcase.is-playing .ss-super::after {
+  animation: ss-sparkle 0.5s linear 1.02s 1 both;
+}
+
+.contact-showcase.is-playing .ss-super {
+  animation: ss-shimmer 0.5s ease-out 1.22s 1 forwards;
+}
+
+.contact-showcase__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(247, 242, 232, 0.66);
+}
+
+.contact-showcase__tags li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.contact-showcase__tags li::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--neon-cyan);
+  box-shadow: 0 0 8px rgba(69, 243, 255, 0.7);
+}
+
+.contact-showcase__tags li:nth-child(2)::before {
+  background: var(--neon-red);
+  box-shadow: 0 0 8px rgba(255, 59, 92, 0.7);
+}
+
+/* ---------- Compact link rows under the stage ---------- */
+.contact-links .contact-link {
+  min-height: 54px;
+  padding: 10px 14px;
+  gap: 12px;
+  border-radius: 14px;
+}
+
+.contact-links .contact-link__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+.contact-links .contact-link__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.contact-links .contact-link__label {
+  font-size: 0.9375rem;
+  line-height: 1.25;
+}
+
+.contact-links .contact-link__value {
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+
+.contact-links .copy-row {
+  margin-top: 4px;
+  gap: 10px;
+}
+
+.contact-links .copy-button {
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 0.8125rem;
+}
+
+.contact-links .copy-status {
+  min-height: 1.2em;
+  font-size: 0.8125rem;
+}
+
+/* Keep the stage compact on narrow screens. */
+@media (max-width: 640px) {
+  .contact-showcase {
+    min-height: 176px;
+    padding: 22px 20px;
+    border-radius: 20px;
+  }
+
+  .contact-showcase__title {
+    font-size: clamp(2.35rem, 14vw, 3.2rem);
+  }
+
+  .contact-links .contact-link {
+    min-height: 52px;
+  }
+}
+
+@keyframes ss-show {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ss-pop-word {
+  to {
+    transform: rotateX(0deg);
+  }
+}
+
+@keyframes ss-bar-scale {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes ss-sparkle {
+  0% {
+    transform: scale(0);
+  }
+
+  60% {
+    transform: scale(1) translate(4px, 1px) rotate(8deg);
+  }
+
+  100% {
+    transform: scale(0) translate(4px, 1px) rotate(8deg);
+  }
+}
+
+@keyframes ss-shimmer {
+  to {
+    text-shadow: 0 0 10px var(--neon-red), 0 0 22px rgba(69, 243, 255, 0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-showcase .ss-word {
+    opacity: 1;
+    transform: none;
+    animation: none !important;
+  }
+
+  .contact-showcase .ss-super {
+    animation: none !important;
+    text-shadow: 0 0 10px var(--neon-red);
+  }
+
+  .contact-showcase .ss-super::before {
+    animation: none !important;
+    transform: scaleY(1);
+  }
+
+  .contact-showcase .ss-super::after {
+    display: none;
+  }
+}

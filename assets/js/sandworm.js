@@ -1141,12 +1141,21 @@
   grainSprites = makeGrainSprites();
   resizeNow();
 
-  if (motionQuery.matches) {
-    showStatic();
-  } else if (readSeen()) {
-    mode = "idle";
-    scheduleNext(nextDelay());
+  function boot() {
+    if (motionQuery.matches) {
+      showStatic();
+    } else if (readSeen()) {
+      mode = "idle";
+      scheduleNext(nextDelay());
+    } else {
+      runIntro();
+    }
+  }
+
+  /* If the word-drum intro is playing, wait for its lift before the worm enters. */
+  if (window.__ashishDrumHold) {
+    window.addEventListener("ashish:drum-done", boot, { once: true });
   } else {
-    runIntro();
+    boot();
   }
 })();
