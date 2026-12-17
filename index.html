@@ -16,6 +16,12 @@
       if (["bright", "dark", "purple", "pink", "yellow"].indexOf(savedTheme) !== -1) {
         document.documentElement.setAttribute("data-theme", savedTheme);
       }
+      if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("is-drum-pending");
+        window.setTimeout(function () {
+          document.documentElement.classList.remove("is-drum-pending");
+        }, 5000);
+      }
     } catch (error) {}
   </script>
   <link rel="stylesheet" href="assets/css/styles.css">

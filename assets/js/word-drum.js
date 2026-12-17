@@ -1,23 +1,28 @@
 /* ============================================================
    Fullscreen 3D word-drum intro
-   - Covers the window for a moment on page open: the 16-row
-     LEARN / BUILD / SHARE drum starts tiny, spins and grows to
-     fill the whole screen, then fades away to reveal the site.
-   - Plays once the page has finished loading, so it is never
-     missed behind a slow load. No visible controls; Escape or
-     Enter quietly ends it early.
+   - Starts immediately on page open (an inline head script hides
+     the site interface before first paint, so nothing flashes
+     before the animation).
+   - Transparent overlay keeps the site's sunset sky and sun circle
+     visible while the 16-row LEARN / BUILD / SHARE drum starts
+     tiny, spins and grows to fill the window, then fades away and
+     the interface fades back in.
+   - No visible controls; Escape or Enter quietly ends it early.
    - Never runs when prefers-reduced-motion is on.
-   Removing this file + word-drum.css (and its tags) restores the
-   normal page with no intro animation.
+   Removing this file + word-drum.css + the early class hook in
+   index.html restores the normal page with no intro animation.
    ============================================================ */
 (function () {
   "use strict";
 
   var DURATION_MS = 2500;
   var FADE_MS = 560;
+  var REVEAL_MS = 420;
+  var root = document.documentElement;
   var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   if (motionQuery.matches || document.querySelector(".word-drum")) {
+    root.classList.remove("is-drum-pending");
     return;
   }
 
@@ -35,11 +40,12 @@
     "</div>";
 
   document.body.appendChild(stage);
-  document.documentElement.classList.add("is-drum-active");
+  root.classList.add("is-drum-active");
 
   var started = false;
   var finished = false;
   var timer = 0;
+  var revealTimer = 0;
 
   function finish() {
     if (finished) {
@@ -51,12 +57,19 @@
       timer = 0;
     }
     stage.classList.add("is-lifting");
-    document.documentElement.classList.remove("is-drum-active");
+    /* Keep the interface hidden while the drum fades out... */
     window.setTimeout(function () {
       if (stage.parentNode) {
         stage.parentNode.removeChild(stage);
       }
-    }, FADE_MS + 60);
+      /* ...then let it fade back in. */
+      root.classList.remove("is-drum-active", "is-drum-pending");
+      root.classList.add("is-drum-reveal");
+      revealTimer = window.setTimeout(function () {
+        root.classList.remove("is-drum-reveal");
+        revealTimer = 0;
+      }, REVEAL_MS + 60);
+    }, FADE_MS + 40);
   }
 
   function start() {
@@ -64,21 +77,14 @@
       return;
     }
     started = true;
+    root.classList.remove("is-drum-pending");
+    root.classList.add("is-drum-active");
     stage.classList.add("is-playing");
     timer = window.setTimeout(finish, DURATION_MS);
   }
 
-  function waitForLoad() {
-    if (document.readyState === "complete") {
-      window.requestAnimationFrame(start);
-    } else {
-      window.addEventListener("load", function () {
-        window.requestAnimationFrame(start);
-      }, { once: true });
-    }
-  }
-
-  waitForLoad();
+  /* Start as soon as the drum is mounted, before any paint delay. */
+  window.requestAnimationFrame(start);
 
   window.addEventListener("keydown", function (event) {
     if (!finished && (event.key === "Escape" || event.key === "Enter")) {

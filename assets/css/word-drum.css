@@ -1,17 +1,55 @@
 /* ============================================================
    Fullscreen 3D word-drum intro (additive)
-   - Fixed overlay above the whole page. The 16-row rotating drum
-     starts tiny, spins in 3D and grows to fill the window, then
-     the overlay fades out to reveal the site underneath.
+   - Transparent overlay above the page: the site sky and sun
+     circle stay visible while all page interface text is hidden.
+   - The 16-row rotating drum starts tiny, spins in 3D and grows
+     to fill the window, then fades out and the site fades in.
    - No buttons or labels are shown.
    - Skipped when prefers-reduced-motion is on.
-   Removing this file + word-drum.js (and its tags) keeps the
-   normal page with no intro animation.
+   Removing this file + word-drum.js (and their tags/hooks) keeps
+   the normal page with no intro animation.
    ============================================================ */
 
-html.is-drum-active,
-html.is-drum-active body {
+html.is-drum-pending,
+html.is-drum-active {
   overflow: hidden;
+}
+
+/* Hide the site interface from the very first paint until the intro ends. */
+html.is-drum-pending .skip-link,
+html.is-drum-pending .site-header,
+html.is-drum-pending #main,
+html.is-drum-pending .site-footer,
+html.is-drum-pending .dock,
+html.is-drum-pending [data-duk],
+html.is-drum-active .skip-link,
+html.is-drum-active .site-header,
+html.is-drum-active #main,
+html.is-drum-active .site-footer,
+html.is-drum-active .dock,
+html.is-drum-active [data-duk] {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Smooth hand-off as the interface appears after the intro. */
+html.is-drum-reveal .skip-link,
+html.is-drum-reveal .site-header,
+html.is-drum-reveal #main,
+html.is-drum-reveal .site-footer,
+html.is-drum-reveal .dock,
+html.is-drum-reveal [data-duk] {
+  animation: drum-content-in 420ms ease both;
+}
+
+@keyframes drum-content-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 .word-drum {
@@ -21,11 +59,7 @@ html.is-drum-active body {
   display: grid;
   place-items: center;
   overflow: hidden;
-  background:
-    radial-gradient(90% 70% at 50% 50%, rgba(255, 59, 92, 0.16), transparent 60%),
-    radial-gradient(80% 80% at 12% 88%, rgba(69, 243, 255, 0.14), transparent 58%),
-    radial-gradient(80% 80% at 88% 12%, rgba(248, 197, 107, 0.1), transparent 55%),
-    #07060F;
+  background: transparent;
   opacity: 1;
   transition: opacity 520ms ease;
   will-change: opacity;
@@ -71,13 +105,10 @@ html.is-drum-active body {
   border-radius: 0.22em;
   background: linear-gradient(
     90deg,
-    rgba(11, 10, 22, 0.92),
-    rgba(11, 10, 22, 0.8) 84%,
-    rgba(11, 10, 22, 0.42)
+    rgba(11, 10, 22, 0.94),
+    rgba(11, 10, 22, 0.84) 84%,
+    rgba(11, 10, 22, 0.5)
   );
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.07) inset,
-    0 0 22px rgba(0, 0, 0, 0.35);
   color: #fff9ee;
   font-size: 1em;
   font-weight: 800;
@@ -85,7 +116,6 @@ html.is-drum-active body {
   letter-spacing: 0.035em;
   text-transform: uppercase;
   white-space: nowrap;
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.18);
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
   transform:
@@ -101,12 +131,10 @@ html.is-drum-active body {
 
 .word-drum__drum i:nth-child(1) {
   color: var(--neon-cyan, #45F3FF);
-  text-shadow: 0 0 14px rgba(69, 243, 255, 0.55);
 }
 
 .word-drum__drum i:nth-child(2) {
   color: var(--neon-red, #FF3B5C);
-  text-shadow: 0 0 14px rgba(255, 59, 92, 0.55);
 }
 
 @keyframes word-drum-play {
@@ -136,6 +164,15 @@ html.is-drum-active body {
   }
 
   .word-drum__drum {
+    animation: none !important;
+  }
+
+  html.is-drum-reveal .skip-link,
+  html.is-drum-reveal .site-header,
+  html.is-drum-reveal #main,
+  html.is-drum-reveal .site-footer,
+  html.is-drum-reveal .dock,
+  html.is-drum-reveal [data-duk] {
     animation: none !important;
   }
 }
