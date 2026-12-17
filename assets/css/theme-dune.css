@@ -217,102 +217,11 @@ body::after {
   height: clamp(58px, 9vh, 100px);
 }
 
-/* ---------- Sandworm ---------- */
-.dune-worm {
-  position: absolute;
-  bottom: calc(-1 * clamp(42px, 9vh, 96px));
-  left: var(--dune-worm-left, 68%);
-  z-index: 2;
-  width: clamp(92px, 16vh, 150px);
-  height: clamp(220px, 36vh, 340px);
-  opacity: 0;
-  transition: opacity 300ms ease;
-  will-change: transform, opacity;
-}
-
-.dune-worm.is-visible {
-  opacity: 1;
-}
-
-.dune-worm__breath {
-  width: 100%;
-  height: 100%;
-  transform-origin: 50% 100%;
-}
-
-.dune-worm.is-settled .dune-worm__breath {
-  animation: dune-worm-breathe 4.8s ease-in-out infinite;
-}
-
-.dune-worm svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-@keyframes dune-worm-breathe {
-  0%,
-  100% {
-    transform: scale(1, 1) rotate(0deg);
-  }
-
-  45% {
-    transform: scale(1.025, 1.035) rotate(0.6deg);
-  }
-
-  70% {
-    transform: scale(1.012, 0.985) rotate(-0.4deg);
-  }
-}
-
-/* Sand puffs thrown up at the landing point. */
-.dune-puff {
-  position: absolute;
-  z-index: 5;
-  width: 10px;
-  height: 10px;
-  margin: -5px 0 0 -5px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #FCE3B0, #D9A05F 70%, rgba(217, 160, 95, 0) 72%);
-  opacity: 0;
-  animation: dune-puff 950ms cubic-bezier(0.2, 0.7, 0.3, 1) var(--puff-delay, 0ms) forwards;
-  will-change: transform, opacity;
-}
-
-@keyframes dune-puff {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 0, 0) scale(0.4);
-  }
-
-  15% {
-    opacity: 0.95;
-  }
-
-  100% {
-    opacity: 0;
-    transform: translate3d(var(--puff-x, 0px), var(--puff-y, -50px), 0) scale(var(--puff-s, 1.6));
-  }
-}
-
 /* ---------- Small screens ---------- */
 @media (max-width: 640px) {
   .dune-ornithopter {
     top: clamp(76px, 12vh, 120px);
     width: clamp(96px, 24vw, 132px);
-  }
-
-  .dune-worm {
-    bottom: calc(-1 * clamp(24px, 5vh, 46px));
-    width: clamp(78px, 11vh, 96px);
-    height: clamp(190px, 30vh, 240px);
-  }
-
-  /* Full-strength worm behind small-screen paragraphs would fight the text.
-     A lighter silhouette keeps body copy readable while still showing the worm. */
-  .dune-worm.is-visible {
-    opacity: 0.42;
   }
 
   .dune-dunes--back {
@@ -346,12 +255,7 @@ body::after {
 
   .dune-ornithopter__bob,
   .dune-orn__wing--upper,
-  .dune-orn__wing--lower,
-  .dune-worm.is-settled .dune-worm__breath {
+  .dune-orn__wing--lower {
     animation: none !important;
-  }
-
-  .dune-puff {
-    display: none;
   }
 }

@@ -1,10 +1,13 @@
 /* ============================================================
-   Contact "Say$ Hi" 3D pop-in showcase (additive)
-   - Visually replaces the old tall contact cards with a compact
-     dark stage plus small link rows underneath (same links/copy).
-   - Animation runs once when scrolled into view; reduced motion
-     shows the settled final state.
-   Removing this file + contact-showcase.js + the script tag in
+   Contact animated links showcase (additive)
+   - Replaces the old tall contact cards visually with one dark
+     stage holding the existing Email / Instagram / GitHub links
+     (and the existing copy-email button).
+   - Each account name pops in with the 3D rotateX entrance when
+     scrolled into view; handles fade in beside them.
+   - Removes the pale section overlay on #contact so the sky shows.
+   - Reduced motion shows the settled final state.
+   Removing this file + contact-showcase.js + its tags in
    index.html restores the original contact card layout.
    ============================================================ */
 
@@ -17,24 +20,24 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Let the sky show through the say-hi section (no pale overlay). */
+#contact.section--soft {
+  background: transparent;
+  border-block-color: transparent;
+}
+
 .contact-links {
   gap: 10px;
 }
 
-.contact-links > .contact-showcase {
-  margin-bottom: 6px;
-}
-
 .contact-showcase {
+  --ss-ink: #F7F2E8;
   position: relative;
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 14px;
-  min-height: clamp(196px, 25vw, 236px);
-  padding: clamp(22px, 4vw, 32px);
+  gap: 8px;
+  padding: clamp(14px, 2.6vw, 24px) clamp(18px, 3.4vw, 26px) clamp(18px, 3vw, 22px);
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 22px;
@@ -43,23 +46,8 @@
     radial-gradient(110% 100% at 6% 100%, rgba(69, 243, 255, 0.2), transparent 58%),
     #0B0A16;
   box-shadow: 0 18px 40px rgba(10, 8, 22, 0.28);
-  color: #F7F2E8;
+  color: var(--ss-ink);
   transition: border-color 300ms ease, box-shadow 300ms ease;
-}
-
-.contact-showcase::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.5;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 26px 26px;
-  -webkit-mask-image: radial-gradient(ellipse at 50% 55%, #000 10%, transparent 78%);
-  mask-image: radial-gradient(ellipse at 50% 55%, #000 10%, transparent 78%);
 }
 
 .contact-showcase::after {
@@ -73,19 +61,127 @@
   opacity: 0.85;
 }
 
-.contact-showcase__title {
-  margin: 0;
+.contact-showcase__links {
   display: grid;
-  justify-items: start;
-  gap: 0.01em;
+}
+
+/* ---------- Existing contact links, restyled as animated rows ---------- */
+.contact-showcase .contact-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 0;
+  padding: 11px 2px;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ss-ink);
+  transition: background-color 220ms ease, border-color 220ms ease;
+}
+
+.contact-showcase .contact-link:hover {
+  transform: none;
+  border-color: rgba(255, 255, 255, 0.1);
+  border-bottom-color: rgba(69, 243, 255, 0.45);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.055), transparent 74%);
+  box-shadow: none;
+}
+
+.contact-showcase .contact-link--primary,
+.contact-showcase .contact-link--primary:hover {
+  border-color: transparent;
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+  background: transparent;
+}
+
+.contact-showcase .contact-link--primary:hover {
+  border-bottom-color: rgba(255, 59, 92, 0.5);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.055), transparent 74%);
+}
+
+.contact-showcase__body {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  min-width: 0;
+}
+
+/* Close the extra vertical gap left by the old stacked label marks. */
+.contact-showcase .contact-link__label {
+  display: block;
+  margin: 0;
   font-family: "Playfair Display", Vidaloka, Georgia, "Times New Roman", serif;
   font-weight: 600;
-  font-size: clamp(2.5rem, 6.4vw, 4.35rem);
-  line-height: 0.85;
-  perspective: 500px;
+  font-size: clamp(1.85rem, 4.6vw, 2.75rem);
+  line-height: 0.92;
+  letter-spacing: 0;
   color: #FFF9EE;
 }
 
+.contact-showcase .contact-link__value {
+  display: block;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  color: rgba(247, 242, 232, 0.68);
+  overflow-wrap: anywhere;
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.contact-showcase.is-playing .contact-showcase__value {
+  animation: ss-value-in 0.42s ease-out calc(var(--ss-delay, 0s) + 0.2s) forwards;
+}
+
+.contact-showcase .contact-link__icon {
+  order: 2;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--ss-ink);
+  transition: background-color 220ms ease, color 220ms ease, transform 220ms ease;
+}
+
+.contact-showcase .contact-link--primary .contact-link__icon {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.contact-showcase .contact-link__icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.contact-showcase .contact-link:hover .contact-link__icon {
+  background: var(--neon-cyan);
+  color: #08121a;
+  transform: scale(1.06);
+}
+
+.contact-showcase .contact-link--primary:hover .contact-link__icon {
+  background: var(--neon-red);
+  color: #FFF7F4;
+}
+
+/* Account name accents. */
+.contact-showcase__link:nth-child(2) .contact-link__label {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 22px rgba(69, 243, 255, 0.34);
+}
+
+.contact-showcase__link:nth-child(3) .contact-link__label {
+  color: #F8C56B;
+  text-shadow: 0 0 22px rgba(248, 197, 107, 0.28);
+}
+
+/* ---------- 3D pop-in words (Schitt$ Creek style) ---------- */
 .ss-word {
   --ss-delay: 0s;
   display: block;
@@ -96,22 +192,16 @@
   will-change: transform, opacity;
 }
 
-.ss-word--second {
-  --ss-delay: 0.5s;
-  color: var(--neon-cyan);
-  text-shadow: 0 0 24px rgba(69, 243, 255, 0.34);
-}
-
 .contact-showcase.is-playing .ss-word {
   animation:
-    ss-show 0.01s linear var(--ss-delay) forwards,
-    ss-pop-word 0.62s cubic-bezier(0.14, 1.23, 0.33, 1.16) var(--ss-delay) forwards;
+    ss-show 0.01s linear var(--ss-delay, 0s) forwards,
+    ss-pop-word 0.62s cubic-bezier(0.14, 1.23, 0.33, 1.16) var(--ss-delay, 0s) forwards;
 }
 
 .ss-super {
   position: relative;
   display: inline-block;
-  margin-left: 0.02em;
+  margin-left: 0.03em;
   font-size: 0.66em;
   line-height: 1;
   vertical-align: text-top;
@@ -119,7 +209,7 @@
   text-shadow: 0 0 12px rgba(255, 59, 92, 0.3);
 }
 
-/* Dollar-sign bars drop in after "Say$". */
+/* Dollar-sign bars drop in after "Email$". */
 .ss-super::before {
   --bar-width: 25%;
   content: "";
@@ -139,12 +229,12 @@
 }
 
 .contact-showcase.is-playing .ss-super::before {
-  animation: ss-bar-scale 0.26s linear 0.9s 1 forwards;
+  animation: ss-bar-scale 0.26s linear 0.74s 1 forwards;
 }
 
 /* Small red/cyan sparkle burst on the dollar sign. */
 .ss-super::after {
-  --size: 4.6rem;
+  --size: 4.4rem;
   content: "";
   position: absolute;
   top: -24%;
@@ -186,109 +276,50 @@
 }
 
 .contact-showcase.is-playing .ss-super::after {
-  animation: ss-sparkle 0.5s linear 1.02s 1 both;
+  animation: ss-sparkle 0.5s linear 0.86s 1 both;
 }
 
 .contact-showcase.is-playing .ss-super {
-  animation: ss-shimmer 0.5s ease-out 1.22s 1 forwards;
+  animation: ss-shimmer 0.5s ease-out 1.06s 1 forwards;
 }
 
-.contact-showcase__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(247, 242, 232, 0.66);
-}
-
-.contact-showcase__tags li {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.contact-showcase__tags li::before {
-  content: "";
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--neon-cyan);
-  box-shadow: 0 0 8px rgba(69, 243, 255, 0.7);
-}
-
-.contact-showcase__tags li:nth-child(2)::before {
-  background: var(--neon-red);
-  box-shadow: 0 0 8px rgba(255, 59, 92, 0.7);
-}
-
-/* ---------- Compact link rows under the stage ---------- */
-.contact-links .contact-link {
-  min-height: 54px;
-  padding: 10px 14px;
-  gap: 12px;
-  border-radius: 14px;
-}
-
-.contact-links .contact-link__icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-}
-
-.contact-links .contact-link__icon svg {
-  width: 18px;
-  height: 18px;
-}
-
-.contact-links .contact-link__label {
-  font-size: 0.9375rem;
-  line-height: 1.25;
-}
-
-.contact-links .contact-link__value {
-  font-size: 0.8125rem;
-  line-height: 1.3;
-}
-
-.contact-links .copy-row {
-  margin-top: 4px;
+/* ---------- Existing copy-email row, moved inside the stage ---------- */
+.contact-showcase .copy-row {
+  margin-top: 10px;
   gap: 10px;
 }
 
-.contact-links .copy-button {
+.contact-showcase .copy-button {
   min-height: 40px;
-  padding: 0 14px;
+  padding: 0 15px;
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ss-ink);
   font-size: 0.8125rem;
 }
 
-.contact-links .copy-status {
+.contact-showcase .copy-button:hover {
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+}
+
+.contact-showcase .copy-button[data-copy-state="success"] {
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+}
+
+.contact-showcase .copy-button[data-copy-state="error"] {
+  border-color: var(--neon-red);
+  color: var(--neon-red);
+}
+
+.contact-showcase .copy-status {
   min-height: 1.2em;
-  font-size: 0.8125rem;
+  color: rgba(247, 242, 232, 0.7);
+  font-size: 0.78rem;
 }
 
-/* Keep the stage compact on narrow screens. */
-@media (max-width: 640px) {
-  .contact-showcase {
-    min-height: 176px;
-    padding: 22px 20px;
-    border-radius: 20px;
-  }
-
-  .contact-showcase__title {
-    font-size: clamp(2.35rem, 14vw, 3.2rem);
-  }
-
-  .contact-links .contact-link {
-    min-height: 52px;
-  }
-}
-
+/* ---------- Keyframes ---------- */
 @keyframes ss-show {
   to {
     opacity: 1;
@@ -298,6 +329,13 @@
 @keyframes ss-pop-word {
   to {
     transform: rotateX(0deg);
+  }
+}
+
+@keyframes ss-value-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -327,10 +365,57 @@
   }
 }
 
+/* ---------- Narrow screens ---------- */
+@media (max-width: 640px) {
+  .contact-showcase {
+    padding: 12px 18px 18px;
+    border-radius: 20px;
+  }
+
+  .contact-showcase .contact-link {
+    padding: 11px 2px;
+    gap: 10px;
+  }
+
+  .contact-showcase .contact-link__label {
+    font-size: clamp(1.7rem, 8.4vw, 2.3rem);
+  }
+
+  .contact-showcase__body {
+    gap: 2px 10px;
+  }
+
+  .contact-showcase .contact-link__value {
+    font-size: 0.72rem;
+  }
+
+  .contact-showcase .contact-link__icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .contact-showcase .contact-link__icon svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+@media (max-width: 360px) {
+  .contact-showcase {
+    padding-inline: 14px;
+  }
+
+  .contact-showcase .contact-link__icon {
+    width: 28px;
+    height: 28px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .contact-showcase .ss-word {
-    opacity: 1;
-    transform: none;
+  .contact-showcase .ss-word,
+  .contact-showcase .contact-link__value {
+    opacity: 1 !important;
+    transform: none !important;
     animation: none !important;
   }
 

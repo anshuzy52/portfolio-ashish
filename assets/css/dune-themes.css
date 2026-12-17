@@ -134,8 +134,7 @@
     );
 }
 
-:root[data-theme="dark"] .dune-dunes svg,
-:root[data-theme="dark"] .sandworm-layer {
+:root[data-theme="dark"] .dune-dunes svg {
   filter: brightness(0.62) saturate(0.72) hue-rotate(175deg);
 }
 

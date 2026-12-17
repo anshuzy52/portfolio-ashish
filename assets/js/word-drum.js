@@ -1,81 +1,50 @@
 /* ============================================================
-   Startup 3D word-drum intro
-   Runs before sandworm.js (defer order). When it plays it sets
-   window.__ashishDrumHold so the sandworm waits for the lift,
-   then dispatches "ashish:drum-done" as the curtain rises.
+   In-page 3D word-drum intro for the hero
+   Creates the drum inside #hero, briefly holds the hero copy,
+   then lifts the drum and reveals the information.
    ============================================================ */
 (function () {
   "use strict";
 
-  var STORAGE_KEY = "ashish-word-drum-seen";
   var DURATION_MS = 2400;
-  var LIFT_MS = 640;
+  var LIFT_MS = 560;
   var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var hero = document.getElementById("hero");
 
-  function readSeen() {
-    try {
-      return window.sessionStorage.getItem(STORAGE_KEY) === "1";
-    } catch (error) {
-      return false;
-    }
-  }
-
-  function markSeen() {
-    try {
-      window.sessionStorage.setItem(STORAGE_KEY, "1");
-    } catch (error) {
-      /* Storage may be blocked; the intro still works once per load. */
-    }
-  }
-
-  if (motionQuery.matches || readSeen() || !document.body) {
+  if (!hero || hero.querySelector(".hero-drum") || motionQuery.matches) {
     return;
   }
-
-  markSeen();
-  window.__ashishDrumHold = true;
 
   var rows = [];
   for (var i = 1; i <= 16; i += 1) {
     rows.push('<span style="--i:' + i + '"><i>LEARN</i> BUILD <i>SHARE</i></span>');
   }
 
-  var overlay = document.createElement("div");
-  overlay.className = "word-drum";
-  overlay.setAttribute("data-word-drum", "");
-  overlay.innerHTML =
-    '<div class="word-drum__ring" aria-hidden="true">' +
-      '<div class="word-drum__drum">' + rows.join("") + "</div>" +
-    "</div>" +
-    '<button type="button" class="word-drum__skip" data-word-drum-skip>Skip intro</button>';
+  var stage = document.createElement("div");
+  stage.className = "hero-drum";
+  stage.setAttribute("data-word-drum", "");
+  stage.innerHTML =
+    '<div class="hero-drum__stage">' +
+      '<div class="hero-drum__ring" aria-hidden="true">' +
+        '<div class="hero-drum__drum">' + rows.join("") + "</div>" +
+      "</div>" +
+      '<button type="button" class="hero-drum__skip" data-word-drum-skip>Skip intro</button>' +
+    "</div>";
 
-  document.body.appendChild(overlay);
-  document.documentElement.classList.add("is-word-drum-open");
+  hero.appendChild(stage);
+  hero.classList.add("is-drum-intro");
 
-  var released = false;
+  /* Keep the temporarily hidden hero content out of the tab order. */
+  var holdTargets = [hero.querySelector(".hero__copy"), hero.querySelector(".hero__note")];
+  holdTargets.forEach(function (el) {
+    if (el) {
+      el.inert = true;
+    }
+  });
+
   var finished = false;
   var liftTimer = 0;
   var removeTimer = 0;
-  var safetyTimer = 0;
-
-  function release() {
-    if (released) {
-      return;
-    }
-    released = true;
-    window.__ashishDrumHold = false;
-    if (safetyTimer) {
-      window.clearTimeout(safetyTimer);
-      safetyTimer = 0;
-    }
-    try {
-      window.dispatchEvent(new CustomEvent("ashish:drum-done"));
-    } catch (error) {
-      var event = document.createEvent("Event");
-      event.initEvent("ashish:drum-done", false, true);
-      window.dispatchEvent(event);
-    }
-  }
 
   function finish() {
     if (finished) {
@@ -86,27 +55,26 @@
       window.clearTimeout(liftTimer);
       liftTimer = 0;
     }
-    /* Start the sandworm intro as the curtain begins lifting. */
-    release();
-    overlay.classList.add("is-lifting");
-    removeTimer = window.setTimeout(function () {
-      if (overlay.parentNode) {
-        overlay.parentNode.removeChild(overlay);
+    stage.classList.add("is-lifting");
+    hero.classList.add("is-intro-revealed");
+    holdTargets.forEach(function (el) {
+      if (el) {
+        el.inert = false;
       }
-      document.documentElement.classList.remove("is-word-drum-open");
-    }, LIFT_MS + 60);
+    });
+    removeTimer = window.setTimeout(function () {
+      if (stage.parentNode) {
+        stage.parentNode.removeChild(stage);
+      }
+      hero.classList.remove("is-drum-intro", "is-intro-revealed");
+      removeTimer = 0;
+    }, LIFT_MS + 80);
   }
 
-  var skip = overlay.querySelector("[data-word-drum-skip]");
+  var skip = stage.querySelector("[data-word-drum-skip]");
   if (skip) {
     skip.addEventListener("click", finish);
   }
-
-  overlay.addEventListener("click", function (event) {
-    if (event.target === overlay) {
-      finish();
-    }
-  });
 
   window.addEventListener("keydown", function (event) {
     if (!finished && (event.key === "Escape" || event.key === "Enter")) {
@@ -114,7 +82,13 @@
     }
   });
 
-  /* Never hold the sandworm longer than the drum itself. */
-  safetyTimer = window.setTimeout(release, DURATION_MS + 500);
   liftTimer = window.setTimeout(finish, DURATION_MS);
+
+  if (typeof motionQuery.addEventListener === "function") {
+    motionQuery.addEventListener("change", function (event) {
+      if (event.matches) {
+        finish();
+      }
+    });
+  }
 })();

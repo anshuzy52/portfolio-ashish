@@ -1,7 +1,9 @@
 /* ============================================================
-   Contact "Say$ Hi" 3D showcase — builds the decorative stage
-   inside .contact-links and starts its pop-in once, on view.
-   Existing links and the copy-email button stay untouched.
+   Contact animated links showcase
+   - Moves the existing Email / Instagram / GitHub links and the
+     copy-email row into one dark stage, so the accounts are the
+     animation (no separate written-out cards underneath).
+   - Starts the pop-in once, when the stage scrolls into view.
    ============================================================ */
 (function () {
   "use strict";
@@ -14,17 +16,65 @@
   var stage = document.createElement("div");
   stage.className = "contact-showcase";
   stage.setAttribute("data-contact-showcase", "");
-  stage.innerHTML = [
-    '  <div class="contact-showcase__title" role="img" aria-label="Say hi">',
-    '    <span class="ss-word ss-word--first" aria-hidden="true">Say<span class="ss-super">$</span></span>',
-    '    <span class="ss-word ss-word--second" aria-hidden="true">Hi</span>',
-    "  </div>",
-    '  <ul class="contact-showcase__tags" aria-hidden="true">',
-    "    <li>email</li>",
-    "    <li>instagram</li>",
-    "    <li>github</li>",
-    "  </ul>"
-  ].join("\n");
+
+  var list = document.createElement("div");
+  list.className = "contact-showcase__links";
+  stage.appendChild(list);
+
+  var labels = {
+    email: "Email Ashish at aashishsahutwi@gmail.com",
+    instagram: "Instagram: @httpaashuu",
+    github: "GitHub: anshuzy52"
+  };
+
+  var anchors = Array.prototype.slice.call(links.querySelectorAll(".contact-link"));
+  anchors.forEach(function (anchor, index) {
+    var icon = anchor.querySelector(".contact-link__icon");
+    var label = anchor.querySelector(".contact-link__label");
+    var value = anchor.querySelector(".contact-link__value");
+    var oldWrapper = label ? label.parentNode : null;
+
+    anchor.classList.add("contact-showcase__link");
+    anchor.style.setProperty("--ss-delay", (index * 0.3).toFixed(2) + "s");
+
+    var contactKey = anchor.getAttribute("data-contact");
+    if (contactKey && labels[contactKey]) {
+      anchor.setAttribute("aria-label", labels[contactKey]);
+    }
+
+    var body = document.createElement("span");
+    body.className = "contact-showcase__body";
+
+    if (label) {
+      label.classList.add("ss-word");
+      if (index === 0) {
+        label.textContent = "Email";
+        var sup = document.createElement("span");
+        sup.className = "ss-super";
+        sup.setAttribute("aria-hidden", "true");
+        sup.textContent = "$";
+        label.appendChild(sup);
+      }
+      body.appendChild(label);
+    }
+
+    if (value) {
+      value.classList.add("contact-showcase__value");
+      body.appendChild(value);
+    }
+
+    if (oldWrapper && oldWrapper.parentNode === anchor && oldWrapper !== icon) {
+      oldWrapper.parentNode.removeChild(oldWrapper);
+    }
+
+    anchor.insertBefore(body, icon || null);
+    list.appendChild(anchor);
+  });
+
+  var copyRow = links.querySelector(".copy-row");
+  if (copyRow) {
+    stage.appendChild(copyRow);
+  }
 
   links.insertBefore(stage, links.firstChild);
 
@@ -45,7 +95,7 @@
           break;
         }
       }
-    }, { threshold: 0.3, rootMargin: "0px 0px -6% 0px" });
+    }, { threshold: 0.25, rootMargin: "0px 0px -6% 0px" });
 
     observer.observe(stage);
 
