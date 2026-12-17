@@ -63,7 +63,7 @@ html.is-drum-reveal [data-duk] {
   justify-content: center;
   align-items: center;
   overflow: hidden;
-  background-color: #222;
+  background-color: transparent;
   opacity: 1;
   transition: opacity 520ms ease;
   will-change: opacity;
@@ -102,31 +102,51 @@ html.is-drum-reveal [data-duk] {
 /* Reference `.box span` rules, kept verbatim. */
 .word-drum__drum span {
   --i: 1;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.5) 90%, transparent);
+  background: transparent;
   text-transform: uppercase;
   line-height: 0.76em;
   position: absolute;
-  color: #fff;
+  color: var(--ink, #1b1b18);
   font-size: 3.5em;
   white-space: nowrap;
   font-weight: bold;
   padding: 0px 10px;
   transform-style: preserve-3d;
-  text-shadow: 0 10px 15px rgba(0, 0, 0, 0.3);
+  text-shadow: 0 10px 24px rgba(27, 27, 24, 0.16);
   transform: translate(-50%, -50%) rotateX(calc(var(--i) * 22.5deg)) translateZ(109px);
 }
 
 /* Reference `.box span i` rules, kept verbatim. */
 .word-drum__drum i {
   font-style: initial;
+  -webkit-text-stroke: 1px rgba(27, 27, 24, 0.24);
 }
 
+/* Neon word colors: LEARN, BUILD, COOK. */
 .word-drum__drum i:nth-child(1) {
-  color: #5c5fc4;
+  color: #16ff6e;
+  text-shadow: 0 0 16px rgba(22, 255, 110, 0.65), 0 0 42px rgba(22, 255, 110, 0.35), 0 10px 24px rgba(27, 27, 24, 0.18);
 }
 
 .word-drum__drum i:nth-child(2) {
-  color: #c4c15c;
+  color: #ff2bd6;
+  text-shadow: 0 0 16px rgba(255, 43, 214, 0.65), 0 0 42px rgba(255, 43, 214, 0.35), 0 10px 24px rgba(27, 27, 24, 0.18);
+}
+
+.word-drum__drum i:nth-child(3) {
+  color: #00e5ff;
+  text-shadow: 0 0 16px rgba(0, 229, 255, 0.7), 0 0 42px rgba(0, 229, 255, 0.4), 0 10px 24px rgba(27, 27, 24, 0.18);
+}
+
+/* Dark theme: keep the words readable without painting a black screen. */
+html[data-theme="dark"] .word-drum__drum span {
+  background: transparent;
+  color: #f4f1e7;
+  text-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+}
+
+html[data-theme="dark"] .word-drum__drum i {
+  -webkit-text-stroke: 0;
 }
 
 /* Reference `@keyframes animate`, kept verbatim. */

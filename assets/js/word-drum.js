@@ -3,10 +3,10 @@
    - Starts immediately on page open (an inline head script hides
      the site interface before first paint, so nothing flashes
      before the animation).
-   - Plays the reference EAT / SLEEP / RAVE drum with the exact
+   - Plays a LEARN / BUILD / COOK drum with the exact
      animate keyframes (7s ease-in-out infinite alternate) for one
-     full forward cycle, then fades away and the interface fades
-     back in.
+     full forward cycle over the site background (no black screen),
+     then fades away and the interface fades back in.
    - No visible controls; Escape or Enter quietly ends it early.
    - Never runs when prefers-reduced-motion is on.
    Removing this file + word-drum.css + the early class hook in
@@ -28,7 +28,7 @@
 
   var rows = [];
   for (var i = 1; i <= 16; i += 1) {
-    rows.push('<span style="--i:' + i + '"><i>EAT</i> SLEEP <i>RAVE</i></span>');
+    rows.push('<span style="--i:' + i + '"><i>LEARN</i> <i>BUILD</i> <i>COOK</i></span>');
   }
 
   var stage = document.createElement("div");
