@@ -1,105 +1,67 @@
 /* ============================================================
-   In-page 3D word-drum intro for the hero (additive)
-   - Runs inside #hero on the actual page (sky, header and dunes
-     stay visible); no separate full-screen intro screen.
-   - Hides hero copy/note briefly, plays the 16-row rotating
-     drum, then lifts it to reveal the hero information.
-   - Plays on page open; skipped when prefers-reduced-motion is on.
-   Removing this file + word-drum.js (and its script tag) keeps
-   the normal page with no intro animation.
+   Fullscreen 3D word-drum intro (additive)
+   - Fixed overlay above the whole page. The 16-row rotating drum
+     starts tiny, spins in 3D and grows to fill the window, then
+     the overlay fades out to reveal the site underneath.
+   - No buttons or labels are shown.
+   - Skipped when prefers-reduced-motion is on.
+   Removing this file + word-drum.js (and its tags) keeps the
+   normal page with no intro animation.
    ============================================================ */
 
-.hero {
-  position: relative;
+html.is-drum-active,
+html.is-drum-active body {
+  overflow: hidden;
 }
 
-/* Hide hero information while the drum is playing. */
-.hero.is-drum-intro .hero__copy,
-.hero.is-drum-intro .hero__note {
-  opacity: 0 !important;
-  pointer-events: none;
-  transition: none !important;
-  animation: none !important;
-}
-
-.hero.is-drum-intro .hero__copy {
-  transform: translateY(14px) !important;
-}
-
-.hero.is-drum-intro .hero__note {
-  transform: translateY(16px) rotate(-1deg) !important;
-}
-
-/* Reveal the information as the drum lifts away. */
-.hero.is-drum-intro.is-intro-revealed .hero__copy {
-  opacity: 1 !important;
-  pointer-events: auto;
-  transform: none !important;
-  transition:
-    opacity 480ms ease-out 60ms !important,
-    transform 520ms cubic-bezier(0.2, 0.7, 0.2, 1) 60ms !important;
-}
-
-.hero.is-drum-intro.is-intro-revealed .hero__note {
-  opacity: 1 !important;
-  pointer-events: auto;
-  transform: translateY(0) rotate(-1deg) !important;
-  transition:
-    opacity 480ms ease-out 160ms !important,
-    transform 520ms cubic-bezier(0.2, 0.7, 0.2, 1) 160ms !important;
-}
-
-/* ---------- In-page drum stage ---------- */
-.hero-drum {
-  position: absolute;
+.word-drum {
+  position: fixed;
   inset: 0;
-  z-index: 5;
+  z-index: 200;
   display: grid;
   place-items: center;
-  padding: 24px;
-  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(90% 70% at 50% 50%, rgba(255, 59, 92, 0.16), transparent 60%),
+    radial-gradient(80% 80% at 12% 88%, rgba(69, 243, 255, 0.14), transparent 58%),
+    radial-gradient(80% 80% at 88% 12%, rgba(248, 197, 107, 0.1), transparent 55%),
+    #07060F;
   opacity: 1;
-  transform: translateY(0) scale(1);
-  transition:
-    opacity 400ms ease,
-    transform 500ms cubic-bezier(0.7, 0, 0.3, 1);
-  will-change: transform, opacity;
+  transition: opacity 520ms ease;
+  will-change: opacity;
 }
 
-.hero-drum.is-lifting {
+.word-drum.is-lifting {
   opacity: 0;
-  transform: translateY(-20px) scale(1.04);
+  pointer-events: none;
 }
 
-.hero-drum__stage {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-
-.hero-drum__ring {
-  position: relative;
+.word-drum__scene {
   display: grid;
   place-items: center;
   width: 100%;
-  height: clamp(150px, 26vh, 200px);
-  font-family: var(--font-display, "Syne", system-ui, sans-serif);
-  font-size: clamp(1rem, 4.2vw, 1.9rem);
-  font-weight: 800;
-  perspective: 760px;
+  height: 100%;
+  perspective: 1200px;
+  perspective-origin: 50% 50%;
 }
 
-.hero-drum__drum {
+.word-drum__drum {
   position: relative;
   width: 0;
   height: 0;
+  font-family: var(--font-display, "Syne", system-ui, sans-serif);
+  font-size: clamp(1.05rem, 2.1vw, 2rem);
+  font-weight: 800;
+  opacity: 0;
   transform-style: preserve-3d;
-  animation: word-drum-spin 2.4s cubic-bezier(0.32, 0.04, 0.22, 1) both;
-  will-change: transform;
+  will-change: transform, opacity;
 }
 
-.hero-drum__drum span {
+.word-drum.is-playing .word-drum__drum {
+  animation: word-drum-play 2.5s cubic-bezier(0.36, 0.04, 0.2, 1) both;
+}
+
+.word-drum__drum span {
   --i: 1;
   position: absolute;
   top: 0;
@@ -109,11 +71,13 @@
   border-radius: 0.22em;
   background: linear-gradient(
     90deg,
-    rgba(11, 10, 22, 0.88),
-    rgba(11, 10, 22, 0.72) 84%,
-    rgba(11, 10, 22, 0.38)
+    rgba(11, 10, 22, 0.92),
+    rgba(11, 10, 22, 0.8) 84%,
+    rgba(11, 10, 22, 0.42)
   );
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.07) inset,
+    0 0 22px rgba(0, 0, 0, 0.35);
   color: #fff9ee;
   font-size: 1em;
   font-weight: 800;
@@ -131,79 +95,47 @@
   transform-style: preserve-3d;
 }
 
-.hero-drum__drum i {
+.word-drum__drum i {
   font-style: normal;
 }
 
-.hero-drum__drum i:nth-child(1) {
+.word-drum__drum i:nth-child(1) {
   color: var(--neon-cyan, #45F3FF);
   text-shadow: 0 0 14px rgba(69, 243, 255, 0.55);
 }
 
-.hero-drum__drum i:nth-child(2) {
+.word-drum__drum i:nth-child(2) {
   color: var(--neon-red, #FF3B5C);
   text-shadow: 0 0 14px rgba(255, 59, 92, 0.55);
 }
 
-.hero-drum__skip {
-  pointer-events: auto;
-  min-height: 40px;
-  padding: 0 18px;
-  border: 1px solid var(--border, rgba(36, 20, 13, 0.28));
-  border-radius: 999px;
-  background: var(--surface, #FFF6E6);
-  color: var(--ink, #24140D);
-  font-family: var(--font-body, "Space Grotesk", system-ui, sans-serif);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  cursor: pointer;
-  box-shadow: 0 8px 20px rgba(36, 20, 13, 0.18);
-  transition: border-color 200ms ease, box-shadow 200ms ease, transform 150ms ease;
-}
-
-.hero-drum__skip:hover {
-  border-color: var(--neon-cyan, #45F3FF);
-  box-shadow:
-    0 0 0 2px rgba(69, 243, 255, 0.24),
-    0 8px 20px rgba(36, 20, 13, 0.18);
-}
-
-.hero-drum__skip:active {
-  transform: scale(0.97);
-}
-
-.hero-drum__skip:focus-visible {
-  outline: 2px solid var(--neon-cyan, #45F3FF);
-  outline-offset: 3px;
-}
-
-@keyframes word-drum-spin {
+@keyframes word-drum-play {
   0% {
-    transform: rotateX(0deg) rotateZ(-4deg) scale(0.92);
+    opacity: 0;
+    transform: rotateX(0deg) rotateZ(-10deg) scale(0.06);
   }
 
-  72% {
-    transform: rotateX(292deg) rotateZ(3deg) scale(1);
+  10% {
+    opacity: 1;
+  }
+
+  52% {
+    opacity: 1;
+    transform: rotateX(400deg) rotateZ(4deg) scale(1.45);
   }
 
   100% {
-    transform: rotateX(360deg) rotateZ(0deg) scale(1.05);
-  }
-}
-
-@media (max-width: 640px) {
-  .hero-drum__ring {
-    height: clamp(140px, 22vh, 180px);
+    opacity: 1;
+    transform: rotateX(720deg) rotateZ(-2deg) scale(5);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-drum {
+  .word-drum {
     display: none;
   }
 
-  .hero-drum__drum {
+  .word-drum__drum {
     animation: none !important;
   }
 }
