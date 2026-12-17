@@ -1,10 +1,8 @@
 /* ============================================================
    Anime title-card intro controller
    - Letter-by-letter "ASHISH SAHU" flip, particle + speed-line
-     canvas, pointer-driven 3D tilt, timed slam/flash/shake.
-   - After the title card, a 3D katana (Three.js, katana.js) rises
-     from the bottom, catches a glint, and slashes the screen,
-     which then cuts, flashes, and splits into the site.
+     canvas, pointer-driven 3D tilt, timed slam/flash/shake, then
+     a slash, flash and panel split exit into the site.
    - Skipped on repeat visits this session / reduced motion.
    ============================================================ */
 (function () {
@@ -75,7 +73,6 @@
   var running = true;
   var last = 0;
   var t0 = performance.now();
-  window.__introT0 = t0;
 
   function genLines() {
     lines = [];
@@ -165,7 +162,7 @@
   at(1200, function () { intro.classList.add("slam"); });
   at(1650, function () { intro.classList.add("settle", "show"); });
   at(T_DASH, function () { intro.classList.add("dash"); });
-  at(5560, function () {
+  at(5150, function () {
     intro.classList.add("cut");
     end();
   });
@@ -191,7 +188,6 @@
       running = false;
       window.removeEventListener("pointermove", look);
       window.removeEventListener("resize", size);
-      window.dispatchEvent(new Event("intro:end"));
       intro.remove();
     }, 1200);
   }
