@@ -1,227 +1,165 @@
 /* ============================================================
-   Fullscreen cube / ring intro
-   - Replaces the previous word-drum intro.
-   - Black panels, 3D cube + inner cube, glowing rings, and a
-     letter-by-letter "ASHISH SAHU" reveal.
-   - Panels slide apart on finish, then the overlay is removed
-     by assets/js/intro.js.
-   - Skipped when prefers-reduced-motion is on.
+   Cat intro — marquee, 3D-tilting cat, glitch headline, loader
    ============================================================ */
-
-:root {
-  --intro-red: #e10600;
-  --intro-white: #ffffff;
-  --intro-black: #050505;
-}
 
 #intro {
   position: fixed;
   inset: 0;
   z-index: 99999;
   overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #050505;
+  color: #fff;
   font-family: "Segoe UI", Arial, sans-serif;
-  color: var(--intro-white);
+  transition: opacity 0.35s ease;
 }
-
+#intro.done {
+  opacity: 0;
+  pointer-events: none;
+}
 #intro *,
 #intro *::before,
 #intro *::after {
   box-sizing: border-box;
 }
 
-.panel {
+.marquee {
   position: absolute;
+  top: 28%;
   left: 0;
-  width: 100%;
-  height: 50%;
-  background: var(--intro-black);
-  transition: transform 1.1s cubic-bezier(0.77, 0, 0.18, 1);
-  will-change: transform;
+  white-space: nowrap;
+  font-size: clamp(5rem, 22vw, 16rem);
+  font-weight: 900;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.18);
+  animation: slide 3s linear infinite;
 }
-.panel.top { top: 0; }
-.panel.bottom { bottom: 0; }
-#intro.done .top { transform: translateY(-100%); }
-#intro.done .bottom { transform: translateY(100%); }
-
-.scene {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  perspective: 900px;
-  animation: sceneFade 4.2s ease forwards;
-}
-.stage {
-  transform-style: preserve-3d;
-  animation: fly 4.2s cubic-bezier(0.6, 0, 0.3, 1) forwards;
-}
-
-.cube {
-  --h: 80px;
-  position: absolute;
-  width: calc(var(--h) * 2);
-  height: calc(var(--h) * 2);
-  left: calc(var(--h) * -1);
-  top: calc(var(--h) * -1);
-  transform-style: preserve-3d;
-  animation: spin 6s linear infinite;
-}
-.cube.inner {
-  --h: 36px;
+.marquee.two {
+  top: 62%;
+  -webkit-text-stroke-color: rgba(225, 6, 0, 0.45);
   animation-direction: reverse;
-  animation-duration: 4s;
+}
+@keyframes slide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
-.face {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  border: 1px solid var(--intro-white);
-  background: rgba(255, 255, 255, 0.04);
-}
-.inner .face {
-  border-color: var(--intro-red);
-  background: rgba(225, 6, 0, 0.18);
-  box-shadow: 0 0 18px rgba(225, 6, 0, 0.45);
-}
-.f { transform: translateZ(var(--h)); }
-.b { transform: rotateY(180deg) translateZ(var(--h)); }
-.r { transform: rotateY(90deg) translateZ(var(--h)); }
-.l { transform: rotateY(-90deg) translateZ(var(--h)); }
-.t { transform: rotateX(90deg) translateZ(var(--h)); }
-.d { transform: rotateX(-90deg) translateZ(var(--h)); }
-
-.ring {
-  position: absolute;
-  width: 300px;
-  height: 300px;
-  left: -150px;
-  top: -150px;
-  border-radius: 50%;
-  border: 1px solid var(--intro-red);
-  box-shadow: 0 0 12px rgba(225, 6, 0, 0.5);
-}
-.ring.r1 { animation: ring1 5s linear infinite; }
-.ring.r2 {
-  width: 380px;
-  height: 380px;
-  left: -190px;
-  top: -190px;
-  border-color: var(--intro-white);
-  opacity: 0.6;
-  animation: ring2 7s linear infinite;
-}
-
-.content {
-  position: absolute;
-  inset: 0;
+.center {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 18px;
+  gap: 14px;
   padding: 0 16px;
   text-align: center;
-  transition: opacity 0.4s ease;
 }
-#intro.done .content { opacity: 0; }
 
-.name {
-  display: flex;
-  justify-content: center;
-  max-width: 100%;
+.tilt { perspective: 700px; }
+.cat {
+  width: min(240px, 52vw);
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.1s linear;
+}
+.pop {
+  filter: drop-shadow(7px 7px 0 #e10600);
+  animation: pop 0.7s cubic-bezier(0.2, 1.6, 0.4, 1) both,
+             wobble 0.6s ease-in-out 0.7s infinite alternate;
+}
+@keyframes pop {
+  from { transform: scale(0) rotateY(-540deg) rotate(-20deg); }
+  to { transform: scale(1) rotateY(0) rotate(-4deg); }
+}
+@keyframes wobble {
+  from { transform: scale(1) rotate(-4deg); }
+  to { transform: scale(1.04) rotate(4deg); }
+}
+#intro.zoom .pop {
+  animation: zoomIn 0.55s cubic-bezier(0.7, 0, 1, 0.5) forwards;
+}
+@keyframes zoomIn {
+  from { transform: scale(1) rotate(-4deg); }
+  to { transform: scale(20) rotate(0); }
+}
+
+.glitch {
+  position: relative;
   margin: 0;
-  perspective: 600px;
-  font-size: clamp(1.3rem, 6.2vw, 5.75rem);
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  line-height: 1;
+  font-size: clamp(1.8rem, 7vw, 3.4rem);
+  font-weight: 900;
+  letter-spacing: 0.05em;
 }
-.name span {
-  display: inline-block;
-  opacity: 0;
-  transform-origin: bottom;
-  animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-  animation-delay: calc(2.8s + var(--i) * 0.07s);
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
 }
-.name span.red {
-  color: var(--intro-red);
-  text-shadow: 0 0 22px rgba(225, 6, 0, 0.55);
+.glitch::before {
+  color: #e10600;
+  transform: translate(-3px, 0);
+  clip-path: inset(0 0 55% 0);
+  animation: gl 0.5s steps(2) infinite;
+}
+.glitch::after {
+  color: #fff;
+  opacity: 0.7;
+  transform: translate(3px, 0);
+  clip-path: inset(55% 0 0 0);
+  animation: gl 0.5s steps(2) infinite reverse;
+}
+@keyframes gl {
+  50% { transform: translate(4px, -2px); }
+}
+
+#msg {
+  margin: 0;
+  min-height: 1.4em;
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  color: #ddd;
 }
 
 .bar {
-  height: 2px;
+  width: min(260px, 60vw);
+  height: 8px;
+  overflow: hidden;
+  border: 2px solid #fff;
+  border-radius: 99px;
+}
+.bar i {
+  display: block;
+  height: 100%;
   width: 0;
-  background: var(--intro-red);
-  animation: grow 1s ease forwards;
-  animation-delay: 3.7s;
+  background: #e10600;
+  animation: load 2s ease-out forwards;
 }
-.tag {
-  margin: 0;
-  font-size: 0.8rem;
-  letter-spacing: 0.5em;
-  color: #bbb;
-  opacity: 0;
-  animation: fadeIn 1s ease forwards;
-  animation-delay: 4s;
+@keyframes load {
+  to { width: 100%; }
 }
+
 #skip {
   position: absolute;
-  right: 24px;
-  bottom: 24px;
-  padding: 8px 16px;
+  right: 20px;
+  bottom: 20px;
+  z-index: 3;
+  padding: 6px 14px;
   background: transparent;
-  color: var(--intro-white);
+  color: #fff;
   cursor: pointer;
-  border: 1px solid var(--intro-white);
-  letter-spacing: 0.2em;
-  font-size: 0.7rem;
-  transition: 0.25s;
+  border: 1px solid #fff;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
 }
 #skip:hover,
 #skip:focus-visible {
-  background: var(--intro-red);
-  border-color: var(--intro-red);
-}
-
-@keyframes spin {
-  to { transform: rotateX(360deg) rotateY(360deg); }
-}
-@keyframes ring1 {
-  from { transform: rotateX(72deg) rotateZ(0); }
-  to { transform: rotateX(72deg) rotateZ(360deg); }
-}
-@keyframes ring2 {
-  from { transform: rotateY(72deg) rotateZ(0); }
-  to { transform: rotateY(72deg) rotateZ(-360deg); }
-}
-@keyframes fly {
-  0% { transform: translateZ(-500px) scale(0.3); }
-  30% { transform: translateZ(0) scale(1); }
-  65% { transform: translateZ(0) scale(1); }
-  100% { transform: translateZ(750px) scale(1.2); }
-}
-@keyframes sceneFade {
-  0% { opacity: 0; }
-  15% { opacity: 1; }
-  75% { opacity: 1; }
-  100% { opacity: 0; }
-}
-@keyframes rise {
-  from { opacity: 0; transform: translateY(60px) rotateX(-90deg); }
-  to { opacity: 1; transform: translateY(0) rotateX(0); }
-}
-@keyframes grow {
-  to { width: min(260px, 50vw); }
-}
-@keyframes fadeIn {
-  to { opacity: 1; }
-}
-
-@media (max-width: 480px) {
-  .tag { letter-spacing: 0.38em; }
-  #skip { right: 16px; bottom: 16px; }
+  background: #e10600;
+  border-color: #e10600;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -37,32 +37,39 @@
 </head>
 <body>
   <div id="intro">
-    <div class="panel top"></div>
-    <div class="panel bottom"></div>
+    <div class="marquee">PORTFOLIO • PORTFOLIO • PORTFOLIO • PORTFOLIO • </div>
+    <div class="marquee two">ASHISH SAHU • ASHISH SAHU • ASHISH SAHU • ASHISH SAHU • </div>
 
-    <div class="scene">
-      <div class="stage">
-        <div class="cube outer">
-          <div class="face f"></div><div class="face b"></div>
-          <div class="face r"></div><div class="face l"></div>
-          <div class="face t"></div><div class="face d"></div>
+    <div class="center">
+      <div class="tilt">
+        <div class="cat">
+          <div class="pop">
+            <svg viewBox="0 0 200 200" width="100%" aria-hidden="true">
+              <polygon points="30,70 40,15 90,45" fill="#fff" stroke="#050505" stroke-width="5" stroke-linejoin="round"/>
+              <polygon points="170,70 160,15 110,45" fill="#fff" stroke="#050505" stroke-width="5" stroke-linejoin="round"/>
+              <polygon points="46,56 49,31 72,45" fill="#e10600"/>
+              <polygon points="154,56 151,31 128,45" fill="#e10600"/>
+              <ellipse cx="100" cy="112" rx="76" ry="68" fill="#fff" stroke="#050505" stroke-width="5"/>
+              <circle cx="70" cy="100" r="23" fill="#fff" stroke="#050505" stroke-width="5"/>
+              <circle cx="130" cy="100" r="23" fill="#fff" stroke="#050505" stroke-width="5"/>
+              <g id="pupils" fill="#050505">
+                <circle cx="70" cy="100" r="8"/>
+                <circle cx="130" cy="100" r="8"/>
+              </g>
+              <polygon points="92,126 108,126 100,137" fill="#e10600"/>
+              <path d="M100 137 q-10 14 -22 4 M100 137 q10 14 22 4" stroke="#050505" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <path d="M30 118 L8 112 M30 128 L8 130 M170 118 L192 112 M170 128 L192 130" stroke="#050505" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
         </div>
-        <div class="cube inner">
-          <div class="face f"></div><div class="face b"></div>
-          <div class="face r"></div><div class="face l"></div>
-          <div class="face t"></div><div class="face d"></div>
-        </div>
-        <div class="ring r1"></div>
-        <div class="ring r2"></div>
       </div>
+
+      <h1 class="glitch" data-text="HOLD ON...">HOLD ON...</h1>
+      <p id="msg"></p>
+      <div class="bar"><i></i></div>
     </div>
 
-    <div class="content">
-      <h1 class="name" aria-label="Ashish Sahu"></h1>
-      <div class="bar"></div>
-      <p class="tag">PORTFOLIO / 2026</p>
-      <button id="skip" type="button">SKIP &rarr;</button>
-    </div>
+    <button id="skip" type="button">skip</button>
   </div>
 
   <a class="skip-link" href="#main">Skip to content</a>
