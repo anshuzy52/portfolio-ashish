@@ -16,14 +16,9 @@
       if (["bright", "dark", "purple", "pink", "yellow"].indexOf(savedTheme) !== -1) {
         document.documentElement.setAttribute("data-theme", savedTheme);
       }
-      if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        document.documentElement.classList.add("is-drum-pending");
-        window.setTimeout(function () {
-          document.documentElement.classList.remove("is-drum-pending");
-        }, 5000);
-      }
     } catch (error) {}
   </script>
+  <link rel="stylesheet" href="assets/css/intro.css">
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/duk-companion.css">
   <link rel="stylesheet" href="assets/css/hero-title.css">
@@ -33,15 +28,43 @@
   <link rel="stylesheet" href="assets/css/dune-themes.css">
   <link rel="stylesheet" href="assets/css/note-pad.css">
   <link rel="stylesheet" href="assets/css/contact-showcase.css">
-  <link rel="stylesheet" href="assets/css/word-drum.css">
+  <script src="assets/js/intro.js" defer></script>
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/duk-companion.js" defer></script>
   <script src="assets/js/note-pad.js" defer></script>
   <script src="assets/js/dune.js" defer></script>
   <script src="assets/js/contact-showcase.js" defer></script>
-  <script src="assets/js/word-drum.js" defer></script>
 </head>
 <body>
+  <div id="intro">
+    <div class="panel top"></div>
+    <div class="panel bottom"></div>
+
+    <div class="scene">
+      <div class="stage">
+        <div class="cube outer">
+          <div class="face f"></div><div class="face b"></div>
+          <div class="face r"></div><div class="face l"></div>
+          <div class="face t"></div><div class="face d"></div>
+        </div>
+        <div class="cube inner">
+          <div class="face f"></div><div class="face b"></div>
+          <div class="face r"></div><div class="face l"></div>
+          <div class="face t"></div><div class="face d"></div>
+        </div>
+        <div class="ring r1"></div>
+        <div class="ring r2"></div>
+      </div>
+    </div>
+
+    <div class="content">
+      <h1 class="name" aria-label="Ashish Sahu"></h1>
+      <div class="bar"></div>
+      <p class="tag">PORTFOLIO / 2026</p>
+      <button id="skip" type="button">SKIP &rarr;</button>
+    </div>
+  </div>
+
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
