@@ -1,9 +1,11 @@
 /* ============================================================
    Fullscreen 3D word-drum intro (additive)
-   - Transparent overlay above the page: the site sky and sun
-     circle stay visible while all page interface text is hidden.
-   - The 16-row rotating drum starts tiny, spins in 3D and grows
-     to fill the window, then fades out and the site fades in.
+   - The 16-row rotating drum uses the exact reference animation:
+     animate 7s ease-in-out infinite alternate, with the
+     perspective(500px) -> perspective(50px) rotateX(0 -> 360deg)
+     rotate(5deg) keyframes, 109px ring radius and 22.5deg steps.
+   - One complete 7s cycle plays on page open. The overlay then
+     fades out and the site interface fades in.
    - No buttons or labels are shown.
    - Skipped when prefers-reduced-motion is on.
    Removing this file + word-drum.js (and their tags/hooks) keeps
@@ -52,14 +54,16 @@ html.is-drum-reveal [data-duk] {
   }
 }
 
+/* Reference `.container` + `body` treatment. */
 .word-drum {
   position: fixed;
   inset: 0;
   z-index: 200;
-  display: grid;
-  place-items: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   overflow: hidden;
-  background: transparent;
+  background-color: #222;
   opacity: 1;
   transition: opacity 520ms ease;
   will-change: opacity;
@@ -70,91 +74,69 @@ html.is-drum-reveal [data-duk] {
   pointer-events: none;
 }
 
+/* Reference `.container`. */
 .word-drum__scene {
-  display: grid;
-  place-items: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   width: 100%;
   height: 100%;
-  perspective: 1200px;
-  perspective-origin: 50% 50%;
 }
 
+/* Reference `.box`, scaled down only on narrow phones so the
+   full word still fits while desktop stays at 3.5em (56px). */
 .word-drum__drum {
   position: relative;
   width: 0;
   height: 0;
-  font-family: var(--font-display, "Syne", system-ui, sans-serif);
-  font-size: clamp(1.05rem, 2.1vw, 2rem);
-  font-weight: 800;
-  opacity: 0;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(9px, 3.2vw, 16px);
   transform-style: preserve-3d;
-  will-change: transform, opacity;
+  will-change: transform;
 }
 
 .word-drum.is-playing .word-drum__drum {
-  animation: word-drum-play 2.5s cubic-bezier(0.36, 0.04, 0.2, 1) both;
+  animation: animate 7s ease-in-out infinite alternate;
 }
 
+/* Reference `.box span` rules, kept verbatim. */
 .word-drum__drum span {
   --i: 1;
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: block;
-  padding: 0 0.55em;
-  border-radius: 0.22em;
-  background: linear-gradient(
-    90deg,
-    rgba(11, 10, 22, 0.94),
-    rgba(11, 10, 22, 0.84) 84%,
-    rgba(11, 10, 22, 0.5)
-  );
-  color: #fff9ee;
-  font-size: 1em;
-  font-weight: 800;
-  line-height: 0.8em;
-  letter-spacing: 0.035em;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.5) 90%, transparent);
   text-transform: uppercase;
+  line-height: 0.76em;
+  position: absolute;
+  color: #fff;
+  font-size: 3.5em;
   white-space: nowrap;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  transform:
-    translate(-50%, -50%)
-    rotateX(calc(var(--i) * 22.5deg))
-    translateZ(1.9105em);
+  font-weight: bold;
+  padding: 0px 10px;
   transform-style: preserve-3d;
+  text-shadow: 0 10px 15px rgba(0, 0, 0, 0.3);
+  transform: translate(-50%, -50%) rotateX(calc(var(--i) * 22.5deg)) translateZ(109px);
 }
 
+/* Reference `.box span i` rules, kept verbatim. */
 .word-drum__drum i {
-  font-style: normal;
+  font-style: initial;
 }
 
 .word-drum__drum i:nth-child(1) {
-  color: var(--neon-cyan, #45F3FF);
+  color: #5c5fc4;
 }
 
 .word-drum__drum i:nth-child(2) {
-  color: var(--neon-red, #FF3B5C);
+  color: #c4c15c;
 }
 
-@keyframes word-drum-play {
+/* Reference `@keyframes animate`, kept verbatim. */
+@keyframes animate {
   0% {
-    opacity: 0;
-    transform: rotateX(0deg) rotateZ(-10deg) scale(0.06);
-  }
-
-  10% {
-    opacity: 1;
-  }
-
-  52% {
-    opacity: 1;
-    transform: rotateX(400deg) rotateZ(4deg) scale(1.45);
+    transform: perspective(500px) rotateX(0deg) rotate(5deg);
   }
 
   100% {
-    opacity: 1;
-    transform: rotateX(720deg) rotateZ(-2deg) scale(5);
+    transform: perspective(50px) rotateX(360deg) rotate(5deg);
   }
 }
 

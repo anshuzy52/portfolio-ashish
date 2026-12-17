@@ -3,10 +3,10 @@
    - Starts immediately on page open (an inline head script hides
      the site interface before first paint, so nothing flashes
      before the animation).
-   - Transparent overlay keeps the site's sunset sky and sun circle
-     visible while the 16-row LEARN / BUILD / SHARE drum starts
-     tiny, spins and grows to fill the window, then fades away and
-     the interface fades back in.
+   - Plays the reference EAT / SLEEP / RAVE drum with the exact
+     animate keyframes (7s ease-in-out infinite alternate) for one
+     full forward cycle, then fades away and the interface fades
+     back in.
    - No visible controls; Escape or Enter quietly ends it early.
    - Never runs when prefers-reduced-motion is on.
    Removing this file + word-drum.css + the early class hook in
@@ -15,7 +15,7 @@
 (function () {
   "use strict";
 
-  var DURATION_MS = 2500;
+  var DURATION_MS = 7000;
   var FADE_MS = 560;
   var REVEAL_MS = 420;
   var root = document.documentElement;
@@ -28,7 +28,7 @@
 
   var rows = [];
   for (var i = 1; i <= 16; i += 1) {
-    rows.push('<span style="--i:' + i + '"><i>LEARN</i> BUILD <i>SHARE</i></span>');
+    rows.push('<span style="--i:' + i + '"><i>EAT</i> SLEEP <i>RAVE</i></span>');
   }
 
   var stage = document.createElement("div");
