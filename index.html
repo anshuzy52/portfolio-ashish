@@ -10,6 +10,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@700&display=swap" rel="stylesheet">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
   <script>
     try {
       var savedTheme = localStorage.getItem("ashish-portfolio-theme");
@@ -47,30 +55,11 @@
         <div class="title">
           <h1 class="nm" id="nm" aria-label="Ashish Sahu"></h1>
           <p class="jp">アシシュ・サフ</p>
-          <p class="sub">THE PORTFOLIO ARC</p>
         </div>
       </div>
     </div>
 
-    <div class="hashira">
-      <svg viewBox="0 0 360 340" aria-hidden="true">
-        <g fill="#0b0a1f" stroke="#ff6fa5" stroke-width="2.5" stroke-linejoin="round">
-          <path d="M95 114 C70 100 50 110 40 135 C58 122 76 124 94 130 Z"/>
-          <path d="M96 138 C70 150 40 180 10 250 C50 230 80 230 104 206 Z"/>
-          <path d="M104 202 L88 260 L60 296 L78 302 L104 270 L122 220 Z"/>
-          <path d="M130 198 L176 250 L186 294 L168 296 L152 260 L120 220 Z"/>
-          <path d="M96 136 L130 140 L138 200 L100 206 Z"/>
-          <circle cx="108" cy="120" r="16"/>
-          <path d="M126 144 L170 120 L176 130 L134 160 Z"/>
-        </g>
-        <g id="sword">
-          <path d="M172 126 L340 40" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
-          <path d="M172 126 L340 40" stroke="#5ee7ff" stroke-width="7" stroke-linecap="round" opacity=".35"/>
-          <circle cx="178" cy="123" r="5" fill="#ff6fa5"/>
-        </g>
-      </svg>
-    </div>
-    <div class="attack">一閃 — FIRST FORM</div>
+    <div class="attack">一閃 — 斬</div>
 
     <div class="ring"></div>
     <div class="flash"></div>
@@ -296,5 +285,6 @@
       </span><span class="dock__label">GitHub</span>
     </a>
   </nav>
+  <script type="module" src="assets/js/katana.js"></script>
 </body>
 </html>

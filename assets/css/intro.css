@@ -1,7 +1,7 @@
 /* ============================================================
    Anime title-card intro — split panels, kanji slam, particle
-   canvas, letterbox bars, letter flip, and a Hashira-style
-   swordsman who dashes in, leaps, swings and cuts the screen.
+   canvas, letterbox bars, letter flip, and a 3D katana finale
+   that rises, catches a glint, slashes, and cuts the screen.
    ============================================================ */
 
 #intro {
@@ -90,21 +90,13 @@
   transform: translateZ(60px);
   padding: 0 12px;
 }
-.jp, .sub {
+.jp {
   margin: 0;
   opacity: 0;
   transform: translateY(20px);
-}
-.jp {
   color: #ffb7d5;
   font-size: clamp(1rem, 3vw, 1.6rem);
   letter-spacing: .3em;
-}
-.sub {
-  font-size: .7rem;
-  letter-spacing: .45em;
-  color: rgba(255,255,255,.7);
-  margin-top: 8px;
 }
 
 .nm {
@@ -125,7 +117,6 @@
 }
 
 #intro.show .jp { animation: up .6s ease forwards; }
-#intro.show .sub { animation: up .6s ease .25s forwards; }
 #intro.show .nm span {
   animation: flip .6s cubic-bezier(.2, .9, .3, 1.2) forwards;
   animation-delay: calc(.15s + var(--i) * .05s);
@@ -145,86 +136,6 @@
   40% { transform: translate(8px, -6px); }
   60% { transform: translate(-6px, -4px); }
   80% { transform: translate(5px, 6px); }
-}
-
-/* Hashira-style swordsman */
-.hashira {
-  position: absolute;
-  z-index: 4;
-  left: 50%;
-  top: 50%;
-  width: clamp(200px, 30vw, 380px);
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(calc(-50% - 75vw), -50%);
-  filter: drop-shadow(0 0 12px rgba(94, 231, 255, .7));
-}
-.hashira svg {
-  display: block;
-  width: 100%;
-  overflow: visible;
-}
-.hashira::before {
-  content: "";
-  position: absolute;
-  right: 55%;
-  top: 52%;
-  width: 70vw;
-  height: 6px;
-  opacity: 0;
-  background: linear-gradient(to left, rgba(94,231,255,.95), transparent);
-}
-#sword {
-  transform-origin: 172px 126px;
-  transform: rotate(-55deg);
-}
-
-#intro.dash .hashira { animation: dash .6s cubic-bezier(.15, .8, .2, 1) forwards; }
-#intro.dash .hashira::before { animation: trail .8s ease-out forwards; }
-#intro.leap .hashira { animation: leap .35s ease-out forwards; }
-#intro.swing #sword { animation: swing .22s ease-in forwards; }
-#intro.leap.out .hashira { animation: vanish .3s ease forwards; }
-#intro.out:not(.leap) .hashira { animation: none; opacity: 0; }
-
-@keyframes dash {
-  from { opacity: 1; transform: translate(calc(-50% - 75vw), -50%) skewX(-22deg); }
-  to { opacity: 1; transform: translate(-50%, -50%) skewX(0); }
-}
-@keyframes trail {
-  0% { opacity: 1; }
-  100% { opacity: 0; }
-}
-@keyframes leap {
-  from { opacity: 1; transform: translate(-50%, -50%); }
-  to { opacity: 1; transform: translate(-50%, -85%) rotate(-6deg) scale(1.1); }
-}
-@keyframes swing {
-  from { transform: rotate(-55deg); }
-  to { transform: rotate(75deg); }
-}
-@keyframes vanish {
-  from { opacity: 1; transform: translate(-50%, -85%) rotate(-6deg) scale(1.1); }
-  to { opacity: 0; transform: translate(-50%, -85%) rotate(-6deg) scale(1.1); }
-}
-
-.attack {
-  position: absolute;
-  z-index: 4;
-  left: 50%;
-  bottom: 17vh;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  opacity: 0;
-  font-weight: 900;
-  font-style: italic;
-  letter-spacing: .3em;
-  font-size: clamp(.9rem, 2.4vw, 1.5rem);
-  text-shadow: 2px 2px 0 #ff2e88;
-}
-#intro.dash .attack { animation: fadeIn .4s ease forwards; }
-#intro.out .attack { animation: none; opacity: 0; }
-@keyframes fadeIn {
-  to { opacity: 1; }
 }
 
 .flash {
@@ -300,6 +211,37 @@
 #intro.go .bars { transform: none; }
 #intro.split.go .bars.top { transform: translateY(-100%); }
 #intro.split.go .bars.bottom { transform: translateY(100%); }
+
+.attack {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: calc(11vh + 16px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  opacity: 0;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: .3em;
+  font-size: clamp(.9rem, 2.4vw, 1.5rem);
+  text-shadow: 2px 2px 0 #ff2e88;
+}
+#intro.dash .attack { animation: fadeIn .4s ease forwards; }
+#intro.out .attack { animation: none; opacity: 0; }
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+#kat {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+  transition: opacity .3s;
+}
+#intro.split #kat { opacity: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   #intro { display: none; }
