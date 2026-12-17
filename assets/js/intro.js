@@ -1,8 +1,9 @@
 /* ============================================================
    Anime title-card intro controller
    - Letter-by-letter "ASHISH SAHU" flip, particle + speed-line
-     canvas, pointer-driven 3D tilt, timed slam/flash/shake,
-     slash + panel-split exit at ~3.3s or on SKIP.
+     canvas, pointer-driven 3D tilt, timed slam/flash/shake.
+   - Hashira swordsman dashes in at 4.2s, leaps, swings, then
+     cuts the screen and exits via slash + panel split.
    - Skipped on repeat visits this session / reduced motion.
    ============================================================ */
 (function () {
@@ -40,6 +41,7 @@
     }
   }
 
+  var T_DASH = 4200;
   var cv = document.getElementById("fx");
   var ctx = cv ? cv.getContext("2d") : null;
   var w = 0;
@@ -97,7 +99,7 @@
     }
     last = now;
     var t = now - t0;
-    var intensity = t < 150 ? 0 : t < 1100 ? 1 : t < 3000 ? 0.25 : 0;
+    var intensity = t < 150 ? 0 : t < 1200 ? 1 : t < T_DASH ? 0.25 : 1;
     var cx = w / 2;
     var cy = h / 2;
     var R = Math.sqrt(cx * cx + cy * cy);
@@ -158,9 +160,15 @@
     timers.push(window.setTimeout(fn, ms));
   }
   at(50, function () { intro.classList.add("go"); });
-  at(1100, function () { intro.classList.add("slam"); });
-  at(1550, function () { intro.classList.add("settle", "show"); });
-  at(3300, end);
+  at(1200, function () { intro.classList.add("slam"); });
+  at(1650, function () { intro.classList.add("settle", "show"); });
+  at(T_DASH, function () { intro.classList.add("dash"); });
+  at(4800, function () { intro.classList.add("leap"); });
+  at(4950, function () { intro.classList.add("swing"); });
+  at(5150, function () {
+    intro.classList.add("cut");
+    end();
+  });
 
   var ended = false;
   function end() {
@@ -185,10 +193,5 @@
       window.removeEventListener("resize", size);
       intro.remove();
     }, 1200);
-  }
-
-  var skip = document.getElementById("skip");
-  if (skip) {
-    skip.addEventListener("click", end);
   }
 })();
