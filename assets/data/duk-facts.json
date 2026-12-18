@@ -1,42 +1,58 @@
 {
-  "updatedAt": "2026-12-17T06:34:09Z",
+  "updatedAt": "2026-12-18T11:44:03Z",
   "source": "Google News RSS, Hacker News, Wikipedia On This Day + curated fallback",
   "items": [
     {
-      "category": "science",
-      "text": "Science news: NIH Preprint Policy: Accelerating Open Access to Research"
+      "category": "news",
+      "text": "Tech news: Strava’s new chatbot will discuss your fitness data with you"
+    },
+    {
+      "category": "news",
+      "text": "Tech news: Google Issues Second Emergency Chrome Update This Week Over 'Critical'…"
+    },
+    {
+      "category": "news",
+      "text": "Tech news: BAW19 vs INW19 Cricket Scorecard, 2nd Semi-Final at Dubai, December 18, 2026"
+    },
+    {
+      "category": "news",
+      "text": "Tech news: 2026/27 DBC vs GG Match Squads | ILT20 Sqauds"
     },
     {
       "category": "science",
-      "text": "Science news: APOD: 2026 December 17 - Geminids Between Winter Walnut Trees"
+      "text": "Science news: Earth’s ocean glint could help us find habitable exoplanets"
     },
     {
       "category": "science",
-      "text": "Science news: Nobel-winning IceCube could detect 100 times more cosmic neutrinos"
+      "text": "Science news: Astronomers discover most pristine galaxy created after Big Bang"
+    },
+    {
+      "category": "science",
+      "text": "Science news: SpaceX Dragon to conduct daring manoeuvre on Space Station from one side to…"
     },
     {
       "category": "dev",
-      "text": "Dev buzz: Tell HN: Canada just passed privacy-destroying Bill C-22, companies are…"
+      "text": "Dev buzz: The Hacker News community in your city"
     },
     {
       "category": "dev",
-      "text": "Dev buzz: The end of Anna's Archive"
+      "text": "Dev buzz: IP address retention by ISPs approved in Germany"
     },
     {
       "category": "dev",
-      "text": "Dev buzz: Condemn Alpöge and Anthropic's anti-scientific behavior"
+      "text": "Dev buzz: NoModem – LTE on a $5 ESP32-S3: no modem chip, no SIM card"
     },
     {
       "category": "history",
-      "text": "On this day (2021): a psychiatric clinic was deliberately set on fire in Osaka, Japan killing…"
+      "text": "On this day (2017): An Amtrak Cascades passenger train derailed near DuPont, Washington…"
     },
     {
       "category": "history",
-      "text": "On this day (2010): Arab Spring: Mohamed Bouazizi, a street vendor in Sidi Bouzid, set himself…"
+      "text": "On this day (1996): The school board of Oakland, California, passed a controversial resolution…"
     },
     {
       "category": "history",
-      "text": "On this day (1990): American gay rights activist William E. Woods brought three same-sex…"
+      "text": "On this day (1969): On Her Majesty's Secret Service, the sixth James Bond film and the only…"
     },
     {
       "category": "fact",
