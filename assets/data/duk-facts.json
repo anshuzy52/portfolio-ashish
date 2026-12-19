@@ -1,58 +1,58 @@
 {
-  "updatedAt": "2026-12-18T11:44:03Z",
+  "updatedAt": "2026-12-19T11:12:38Z",
   "source": "Google News RSS, Hacker News, Wikipedia On This Day + curated fallback",
   "items": [
     {
       "category": "news",
-      "text": "Tech news: Strava’s new chatbot will discuss your fitness data with you"
+      "text": "Tech news: ‘Privacy is preserved’: researchers just made a camera that can spot changes…"
     },
     {
       "category": "news",
-      "text": "Tech news: Google Issues Second Emergency Chrome Update This Week Over 'Critical'…"
+      "text": "Tech news: Wordle #2009: Today's Clues and Answer Revealed for December 19"
     },
     {
       "category": "news",
-      "text": "Tech news: BAW19 vs INW19 Cricket Scorecard, 2nd Semi-Final at Dubai, December 18, 2026"
+      "text": "Tech news: iPhone Air 2, 18 and 18e dummy units detail their design changes …"
     },
     {
       "category": "news",
-      "text": "Tech news: 2026/27 DBC vs GG Match Squads | ILT20 Sqauds"
+      "text": "Tech news: Google launches Gemini Helium, touting “best-in-class intelligence” for high…"
     },
     {
       "category": "science",
-      "text": "Science news: Earth’s ocean glint could help us find habitable exoplanets"
+      "text": "Science news: Nearby triple-star system challenges theories of how stars form"
     },
     {
       "category": "science",
-      "text": "Science news: Astronomers discover most pristine galaxy created after Big Bang"
+      "text": "Science news: Ancient galaxy collision triggered the Milky Way’s last great star-formation…"
     },
     {
       "category": "science",
-      "text": "Science news: SpaceX Dragon to conduct daring manoeuvre on Space Station from one side to…"
+      "text": "Science news: Shielded Tardigrades Could Survive 1,000+ Years on Mars"
     },
     {
       "category": "dev",
-      "text": "Dev buzz: The Hacker News community in your city"
+      "text": "Dev buzz: Wix refunded my com domain transfer, locked my account, and now claims…"
     },
     {
       "category": "dev",
-      "text": "Dev buzz: IP address retention by ISPs approved in Germany"
+      "text": "Dev buzz: Muse Glimmer 1.5"
     },
     {
       "category": "dev",
-      "text": "Dev buzz: NoModem – LTE on a $5 ESP32-S3: no modem chip, no SIM card"
+      "text": "Dev buzz: Cyberpunk 2077 playable at 70fps on Linux on M5 Max MacBook"
     },
     {
       "category": "history",
-      "text": "On this day (2017): An Amtrak Cascades passenger train derailed near DuPont, Washington…"
+      "text": "On this day (2013): The European Space Agency's spacecraft Gaia was launched with the goal of…"
     },
     {
       "category": "history",
-      "text": "On this day (1996): The school board of Oakland, California, passed a controversial resolution…"
+      "text": "On this day (1997): Titanic, the fourth-highest-grossing film of all time with a worldwide…"
     },
     {
       "category": "history",
-      "text": "On this day (1969): On Her Majesty's Secret Service, the sixth James Bond film and the only…"
+      "text": "On this day (1985): Aeroflot Flight 101/435 was hijacked by its co-pilot; it landed in a cow…"
     },
     {
       "category": "fact",
