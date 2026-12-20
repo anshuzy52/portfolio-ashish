@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-19T11:12:38Z",
+  "updatedAt": "2026-12-20T11:20:23Z",
   "source": "Google News RSS, Hacker News, Wikipedia On This Day + curated fallback",
   "items": [
     {
       "category": "news",
-      "text": "Tech news: ‘Privacy is preserved’: researchers just made a camera that can spot changes…"
+      "text": "Tech news: Quordle hints and answers for Sunday, December 20 (game #1791)"
     },
     {
       "category": "news",
-      "text": "Tech news: Wordle #2009: Today's Clues and Answer Revealed for December 19"
+      "text": "Tech news: Vivo V80 FE, Oppo Reno 16c or Nothing 4a Pro: What do you get for your…"
     },
     {
       "category": "news",
@@ -16,43 +16,43 @@
     },
     {
       "category": "news",
-      "text": "Tech news: Google launches Gemini Helium, touting “best-in-class intelligence” for high…"
+      "text": "Tech news: Alice & Bob Lowers Quantum Resource Estimates for Factoring RSA-2048"
     },
     {
       "category": "science",
-      "text": "Science news: Nearby triple-star system challenges theories of how stars form"
+      "text": "Science news: Scientists find massive volcanoes may cool Earth for centuries"
     },
     {
       "category": "science",
-      "text": "Science news: Ancient galaxy collision triggered the Milky Way’s last great star-formation…"
+      "text": "Science news: A strange triple-star system that puzzled astronomers"
     },
     {
       "category": "science",
-      "text": "Science news: Shielded Tardigrades Could Survive 1,000+ Years on Mars"
+      "text": "Science news: SpaceX launches 24 Amazon internet satellites to orbit from Florida (video…"
     },
     {
       "category": "dev",
-      "text": "Dev buzz: Wix refunded my com domain transfer, locked my account, and now claims…"
+      "text": "Dev buzz: TypeScript's new Content Mapper API is a big deal"
     },
     {
       "category": "dev",
-      "text": "Dev buzz: Muse Glimmer 1.5"
+      "text": "Dev buzz: Show HN: A web browser for going down rabbit holes"
     },
     {
       "category": "dev",
-      "text": "Dev buzz: Cyberpunk 2077 playable at 70fps on Linux on M5 Max MacBook"
+      "text": "Dev buzz: The reconstructed Simula 1986 standard is now available"
     },
     {
       "category": "history",
-      "text": "On this day (2013): The European Space Agency's spacecraft Gaia was launched with the goal of…"
+      "text": "On this day (2007): Pablo Picasso's Portrait of Suzanne Bloch was stolen from the São Paulo…"
     },
     {
       "category": "history",
-      "text": "On this day (1997): Titanic, the fourth-highest-grossing film of all time with a worldwide…"
+      "text": "On this day (2004): £26.5 million in cash was stolen from the headquarters of Northern Bank in…"
     },
     {
       "category": "history",
-      "text": "On this day (1985): Aeroflot Flight 101/435 was hijacked by its co-pilot; it landed in a cow…"
+      "text": "On this day (1999): Portugal transferred the sovereignty over Macau, which it had administered…"
     },
     {
       "category": "fact",
