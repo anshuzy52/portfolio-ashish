@@ -1,58 +1,46 @@
 {
-  "updatedAt": "2026-12-27T12:18:17Z",
+  "updatedAt": "2026-12-28T15:01:36Z",
   "source": "Google News RSS, Hacker News, Wikipedia On This Day + curated fallback",
   "items": [
     {
       "category": "news",
-      "text": "Tech news: Unwrapped a robot vacuum for Christmas? Tick off these 6 setup steps before…"
+      "text": "Tech news: Unwrapped a New PC? Do These 11 Things on Day One"
     },
     {
       "category": "news",
-      "text": "Tech news: iPhone 20 leak points to a screen curved on all four sides, with edge flaws…"
+      "text": "Tech news: Apple iPhone 20 Pro and iPhone 20 Pro Max may get bigger batteries and…"
     },
     {
       "category": "news",
-      "text": "Tech news: Quordle hints and answers for Sunday, December 27 (game #1798)"
+      "text": "Tech news: Samsung Display to unveil the first 1,100Hz OLED monitor panel at CES 2027…"
     },
     {
       "category": "news",
-      "text": "Tech news: TVS Apache RTE Race Bike Sets Two New Performance Records - Details"
-    },
-    {
-      "category": "science",
-      "text": "Science news: Astronauts to take second spacewalk to replace ISS cooling pump"
-    },
-    {
-      "category": "science",
-      "text": "Science news: Don't miss the moon, Jupiter and Mars complete a stunning celestial lineup…"
-    },
-    {
-      "category": "science",
-      "text": "Science news: The great Scientific American long reads of 2026"
+      "text": "Tech news: This FOSS app is a Google Maps frontend that needs no login or Play Services…"
     },
     {
       "category": "dev",
-      "text": "Dev buzz: Asahi Linux Progress Linux 7.4"
+      "text": "Dev buzz: OpenSSH 10.7 Released"
     },
     {
       "category": "dev",
-      "text": "Dev buzz: Dav1d 1.6.0 Concorde"
+      "text": "Dev buzz: SomebodyGPT – Humans Replace AI"
     },
     {
       "category": "dev",
-      "text": "Dev buzz: Frontier AI arrives in laptop-sized open models approximately 11 months later"
+      "text": "Dev buzz: A SpaceX Odyssey: Hacking the Starlink User Terminal"
     },
     {
       "category": "history",
-      "text": "On this day (2024): Acting president and prime minister of South Korea Han Duck-soo was…"
+      "text": "On this day (2018): Netflix released Black Mirror: Bandersnatch, its first interactive content…"
     },
     {
       "category": "history",
-      "text": "On this day (1939): A magnitude-7.8 earthquake struck central Turkey, destroying 90 per cent…"
+      "text": "On this day (2014): The passenger ferry Norman Atlantic caught fire in the Adriatic Sea…"
     },
     {
       "category": "history",
-      "text": "On this day (1932): New York City's Radio City Music Hall (pictured) opened with the world's…"
+      "text": "On this day (1991): An unidentified body, later identified as Vivianne Ruiz, was found in…"
     },
     {
       "category": "fact",
