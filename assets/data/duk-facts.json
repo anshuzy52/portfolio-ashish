@@ -1,46 +1,58 @@
 {
-  "updatedAt": "2026-12-28T15:01:36Z",
+  "updatedAt": "2026-12-29T14:10:05Z",
   "source": "Google News RSS, Hacker News, Wikipedia On This Day + curated fallback",
   "items": [
     {
       "category": "news",
-      "text": "Tech news: Unwrapped a New PC? Do These 11 Things on Day One"
+      "text": "Tech news: VR glasses, new Xbox and 116-inch TVs - five gadgets to look out for in 2027"
     },
     {
       "category": "news",
-      "text": "Tech news: Apple iPhone 20 Pro and iPhone 20 Pro Max may get bigger batteries and…"
+      "text": "Tech news: AirPods Pro 3 bug can fill iPhone storage with hundreds of copies of the…"
     },
     {
       "category": "news",
-      "text": "Tech news: Samsung Display to unveil the first 1,100Hz OLED monitor panel at CES 2027…"
+      "text": "Tech news: Want your headphones to sound magical? This new website lets you find the…"
     },
     {
       "category": "news",
-      "text": "Tech news: This FOSS app is a Google Maps frontend that needs no login or Play Services…"
+      "text": "Tech news: Samsung’s leaked Galaxy Studio headphones look a lot like Sony’s bestseller"
+    },
+    {
+      "category": "science",
+      "text": "Science news: Astronauts make emergency repairs to International Space Station | The…"
+    },
+    {
+      "category": "science",
+      "text": "Science news: Violent Cosmic Collisions Could Create Stars with Black Holes at Their Centers"
+    },
+    {
+      "category": "science",
+      "text": "Science news: Quadrantid meteor shower 2027: how to see the peak display"
     },
     {
       "category": "dev",
-      "text": "Dev buzz: OpenSSH 10.7 Released"
+      "text": "Dev buzz: Sony updates PlayStation privacy policy with AI rules users can't opt out of"
     },
     {
       "category": "dev",
-      "text": "Dev buzz: SomebodyGPT – Humans Replace AI"
+      "text": "Dev buzz: Anthropic removes Claude feature that silently scanned your devices"
     },
     {
       "category": "dev",
-      "text": "Dev buzz: A SpaceX Odyssey: Hacking the Starlink User Terminal"
+      "text": "Dev buzz: OpenRouter for Uncensored Models"
     },
     {
       "category": "history",
-      "text": "On this day (2018): Netflix released Black Mirror: Bandersnatch, its first interactive content…"
+      "text": "On this day (1959): American physicist Richard Feynman gave a speech entitled \"There's Plenty…"
     },
     {
       "category": "history",
-      "text": "On this day (2014): The passenger ferry Norman Atlantic caught fire in the Adriatic Sea…"
+      "text": "On this day (1913): Cecil B. DeMille started filming Hollywood's first feature film, The Squaw…"
     },
     {
       "category": "history",
-      "text": "On this day (1991): An unidentified body, later identified as Vivianne Ruiz, was found in…"
+      "text": "On this day (1876): A railway bridge collapsed over the Ashtabula River in Ohio, killing 92…"
     },
     {
       "category": "fact",
