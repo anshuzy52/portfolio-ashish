@@ -1,58 +1,58 @@
 {
-  "updatedAt": "2026-12-31T13:38:01Z",
+  "updatedAt": "2027-01-01T14:07:16Z",
   "source": "Google News RSS, Hacker News, Wikipedia On This Day + curated fallback",
   "items": [
     {
       "category": "news",
-      "text": "Tech news: The Catch App Wants to Help You Find the Right Time to Call Your Friends and…"
+      "text": "Tech news: I finally ditched Spotify for Qobuz after 16 years — because I hate AI music"
     },
     {
       "category": "news",
-      "text": "Tech news: AI New Year's Resolutions For 2027: ChatGPT, Claude And Gemini"
+      "text": "Tech news: Even a $3000 GeForce RTX 6090 won't save NVIDIA without fixing driver issues."
     },
     {
       "category": "news",
-      "text": "Tech news: Galaxy Buds4 Pro and Buds3 Pro can now work as hearing aids in the US …"
+      "text": "Tech news: Hackers race to weaponise recently discovered iOS vulnerabilities…"
     },
     {
       "category": "news",
-      "text": "Tech news: iPhone 18e may be the first Apple's 'e' lineup model to get Camera Control…"
+      "text": "Tech news: Galaxy S27 Ultra and Galaxy S27 Pro dummy units show off Samsung's new…"
+    },
+    {
+      "category": "science",
+      "text": "Science news: Sky Guy: What to see in the night sky in Tallahassee this January"
+    },
+    {
+      "category": "science",
+      "text": "Science news: Swami Vivekanand Public School, Jagadhri, organises space exploration event"
     },
     {
       "category": "science",
       "text": "Science news: Vantor ISS Spacewalk Imagery Highlights the Growth of Non-Earth Imaging"
     },
     {
-      "category": "science",
-      "text": "Science news: Webb finds a pair of ‘Red Eyes’ hiding in an early galaxy"
-    },
-    {
-      "category": "science",
-      "text": "Science news: Scientists created wood that glows blue-green in the dark for years without…"
+      "category": "dev",
+      "text": "Dev buzz: localhost has automatic subdomains"
     },
     {
       "category": "dev",
-      "text": "Dev buzz: Claude Sift Beacon Evidence"
+      "text": "Dev buzz: Codex Desktop sends raw Git diffs to analytics with analytics disabled"
     },
     {
       "category": "dev",
-      "text": "Dev buzz: Tell HN: Happy New Year"
-    },
-    {
-      "category": "dev",
-      "text": "Dev buzz: Performance Prompts"
+      "text": "Dev buzz: The Last Shelf – A Project to Decentralize Anna's Archive"
     },
     {
       "category": "history",
-      "text": "On this day (1999): Russian prime minister Vladimir Putin became acting president upon…"
+      "text": "On this day (2019): The NASA space probe New Horizons flew by the trans-Neptunian object…"
     },
     {
       "category": "history",
-      "text": "On this day (1998): The European Exchange Rate Mechanism froze the exchange rates of the…"
+      "text": "On this day (2005): Jeanna Giese, the first known rabies survivor who did not receive the…"
     },
     {
       "category": "history",
-      "text": "On this day (1986): Disgruntled employees set fire to the Dupont Plaza Hotel in San Juan…"
+      "text": "On this day (1998): Argentinian physicist Juan Maldacena published a landmark paper initiating…"
     },
     {
       "category": "fact",
