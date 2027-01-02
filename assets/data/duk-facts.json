@@ -1,58 +1,58 @@
 {
-  "updatedAt": "2027-01-01T14:07:16Z",
+  "updatedAt": "2027-01-02T12:45:39Z",
   "source": "Google News RSS, Hacker News, Wikipedia On This Day + curated fallback",
   "items": [
     {
       "category": "news",
-      "text": "Tech news: I finally ditched Spotify for Qobuz after 16 years — because I hate AI music"
+      "text": "Tech news: iPhone exploit kit targets iOS 27.0 to 27.2.1 phones"
     },
     {
       "category": "news",
-      "text": "Tech news: Even a $3000 GeForce RTX 6090 won't save NVIDIA without fixing driver issues."
+      "text": "Tech news: Playing XI - ST vs PS 21st Match | Big Bash League Squad"
     },
     {
       "category": "news",
-      "text": "Tech news: Hackers race to weaponise recently discovered iOS vulnerabilities…"
+      "text": "Tech news: Android Circuit: Galaxy S27 Ultra Leaks, Firefox Browser’s Success, Google…"
     },
     {
       "category": "news",
-      "text": "Tech news: Galaxy S27 Ultra and Galaxy S27 Pro dummy units show off Samsung's new…"
+      "text": "Tech news: Deal: the Xiaomi 18 Pro and 18 Pro Max are up to £150 off - GSMArena.com news"
     },
     {
       "category": "science",
-      "text": "Science news: Sky Guy: What to see in the night sky in Tallahassee this January"
+      "text": "Science news: X-ray Polarimeter Satellite (XPoSat) Mission"
     },
     {
       "category": "science",
-      "text": "Science news: Swami Vivekanand Public School, Jagadhri, organises space exploration event"
+      "text": "Science news: Earth to make its closest approach to Sun tomorrow, despite winter"
     },
     {
       "category": "science",
-      "text": "Science news: Vantor ISS Spacewalk Imagery Highlights the Growth of Non-Earth Imaging"
+      "text": "Science news: An Italian mineralogist spotted a round shape on Google Earth in 2008; an…"
     },
     {
       "category": "dev",
-      "text": "Dev buzz: localhost has automatic subdomains"
+      "text": "Dev buzz: Ajax is a fine-tuned Qwen 3.5 9B from pewdiepie"
     },
     {
       "category": "dev",
-      "text": "Dev buzz: Codex Desktop sends raw Git diffs to analytics with analytics disabled"
+      "text": "Dev buzz: Blood language: More sweat and tears than proper benchmarking"
     },
     {
       "category": "dev",
-      "text": "Dev buzz: The Last Shelf – A Project to Decentralize Anna's Archive"
+      "text": "Dev buzz: Maple Mono 8: open-source rounded monospace font with variable weight"
     },
     {
       "category": "history",
-      "text": "On this day (2019): The NASA space probe New Horizons flew by the trans-Neptunian object…"
+      "text": "On this day (2016): Nimr al-Nimr, a prominent Shia cleric in Saudi Arabia, was executed by the…"
     },
     {
       "category": "history",
-      "text": "On this day (2005): Jeanna Giese, the first known rabies survivor who did not receive the…"
+      "text": "On this day (2004): The Stardust space probe flew by the comet Wild 2 and collected particle…"
     },
     {
       "category": "history",
-      "text": "On this day (1998): Argentinian physicist Juan Maldacena published a landmark paper initiating…"
+      "text": "On this day (1991): Sharon Pratt Dixon was sworn in as the mayor of Washington, D.C., becoming…"
     },
     {
       "category": "fact",
